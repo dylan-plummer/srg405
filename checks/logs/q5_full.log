@@ -1,0 +1,2 @@
+q=5 seed=None quadric=False: built srg(4375, 720, 110, 120) candidate in 1s
+q=5 seed=None quadric=False: FULL srg(4375, 720, 110, 120) verified on all 9568125 pairs (3s)

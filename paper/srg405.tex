@@ -41,7 +41,7 @@ For every prime power $q$ we construct strongly regular graphs with parameters
 \[
 \bigl((q+2)q^4,\ (q^2-1)(q^2+q),\ q(q^2-3),\ q(q^2-1)\bigr).
 \]
-For $q=3$ these are $(405,96,18,24)$, a parameter set listed as open in Brouwer's table, and so we settle the existence of both $\srg(405,96,18,24)$ and its complement $\srg(405,308,235,231)$. The vertex set consists of $q+2$ copies of $\F_q^4$. The input is a partition of the points of $\PG(3,q)$ into $q$ lines and $q+1$ pencils of $q-1$ concurrent lines. Such a partition exists for every $q$, from a hyperbolic quadric. The proof is a short character-sum computation: every nontrivial character of a fibre is either an eigenvector or is coupled to exactly one character of exactly one other fibre. The construction has many free parameters. For $q=3$, $1000$ random choices gave $1000$ pairwise non-isomorphic graphs, almost all with trivial automorphism group. For $q\ge3$ the graphs we computed are not geometric, so they do not give a partial geometry $\pg(8,11,2)$, whose existence remains open.
+For $q=3$ these are $(405,96,18,24)$. No graph with these parameters or with the complementary parameters $(405,308,235,231)$ was known. The vertex set consists of $q+2$ copies of $\F_q^4$, and the input is a partition of the points of $\PG(3,q)$ into $q$ lines and $q+1$ pencils of $q-1$ concurrent lines, which exists for every $q$ by a construction from a hyperbolic quadric. In the proof, a character sum computation shows that every nontrivial character of a fibre is either an eigenvector or is coupled to exactly one character of exactly one other fibre. The construction has many free parameters; for $q=3$, $1000$ random choices gave $1000$ pairwise non-isomorphic graphs, almost all with trivial automorphism group. The graphs we tested for $q\in\{3,4,5\}$ are not geometric, so they do not give a partial geometry $\pg(8,11,2)$.
 \end{abstract}
 
 \maketitle
@@ -49,14 +49,14 @@ For $q=3$ these are $(405,96,18,24)$, a parameter set listed as open in Brouwer'
 %=====================================================================
 \section{Introduction}
 
-A strongly regular graph $\srg(v,k,\lambda,\mu)$ is a $k$-regular graph on $v$ vertices, neither complete nor edgeless, in which any two adjacent vertices have exactly $\lambda$ common neighbours and any two distinct non-adjacent vertices have exactly $\mu$. Brouwer maintains a table of the feasible parameter sets with $v\le1300$ and the status of each~\cite{BrouwerTable}; see also~\cite{BvM2022}. As of November~2026 the table lists $(405,96,18,24)$ and its complement $(405,308,235,231)$ as open, with the comment ``$\pg(8,11,2)$?''. This refers to the fact that these are the parameters of the collinearity graph of a partial geometry $\pg(8,11,2)$.
+A strongly regular graph $\srg(v,k,\lambda,\mu)$ is a $k$-regular graph on $v$ vertices, neither complete nor edgeless, in which any two adjacent vertices have exactly $\lambda$ common neighbours and any two distinct non-adjacent vertices have exactly $\mu$; see~\cite{BvM2022}. No strongly regular graph with parameters $(405,96,18,24)$, or with the complementary parameters $(405,308,235,231)$, was known~\cite{BrouwerTable}. These are the parameters of the collinearity graph of a partial geometry $\pg(8,11,2)$, and the table entry carries the comment ``$\pg(8,11,2)$?''.
 
 \begin{theorem}\label{thm:main}
 Let $q$ be a prime power. There exists a strongly regular graph with parameters
 \[
 v=(q+2)q^4,\quad k=(q^2-1)(q^2+q),\quad \lambda=q(q^2-3),\quad \mu=q(q^2-1),
 \]
-and eigenvalues $k$, $r=q^2-q$ and $s=-q^2-q$, with multiplicities $1$, $f=v-1-g$ and $g=\tfrac12(q+2)(q-1)(q^3+1)$.
+and eigenvalues $k$, $\theta_1=q^2-q$ and $\theta_2=-q^2-q$, with multiplicities $1$, $f=\tfrac12q(q+1)^2(q^2+q-1)$ and $g=\tfrac12(q+2)(q-1)(q^3+1)$.
 \end{theorem}
 
 \begin{corollary}
@@ -70,35 +70,35 @@ Strongly regular graphs with parameters $(405,96,18,24)$ and $(405,308,235,231)$
 $q$ & $v$ & $k$ & $\lambda$ & $\mu$ & remark\\
 \midrule
 2 & 64 & 18 & 2 & 6 & known; $\GQ(3,5)$ parameters, 167 graphs~\cite{HaemersSpence2001}\\
-3 & 405 & 96 & 18 & 24 & open in~\cite{BrouwerTable}\\
-4 & 1536 & 300 & 52 & 60 & beyond the table\\
+3 & 405 & 96 & 18 & 24 & previously open\\
+4 & 1536 & 300 & 52 & 60 & beyond the range of~\cite{BrouwerTable}\\
 5 & 4375 & 720 & 110 & 120 & \\
 7 & 21609 & 2688 & 322 & 336 & \\
 8 & 40960 & 4536 & 488 & 504 & \\
 9 & 72171 & 7200 & 702 & 720 & \\
 \bottomrule
 \end{tabular}
-\caption{The first members of the family. All were checked by computer (Section~\ref{sec:computations}).}
+\caption{The first members of the family. Section~\ref{sec:computations} lists the graphs we verified directly.}
 \label{tab:params}
 \end{table}
 
-The parameters are those of a pseudo-geometric graph for a partial geometry $\pg(q^2-1,\,q^2+q-1,\,q-1)$. For $q=2$ this is the generalized quadrangle $\GQ(3,5)$, and $\srg(64,18,2,6)$ is well known. Section~\ref{sec:known} compares our parameters with the known families. We found no earlier construction of any member with $q\ge3$.
+The parameters are those of a pseudo-geometric graph for a partial geometry $\pg(q^2-1,\,q^2+q-1,\,q-1)$. For $q=2$ this is the generalized quadrangle $\GQ(3,5)$, and $\srg(64,18,2,6)$ is well known. Section~\ref{sec:known} compares our parameters with the known families. 
 
 \subsection*{The construction in brief}
-Take $q+2$ \emph{fibres}, each a copy of $V=\F_q^4$. Points of $\PG(3,q)$ are one-dimensional spaces of linear forms on $V$. Fix a partition of these points into $q$ lines (the \emph{single lines}) and $q+1$ \emph{pencils}, each pencil being $q-1$ lines through a common point (Definition~\ref{def:partition}). Inside a fibre, two vectors are adjacent when their difference is annihilated by a single line. The graph on a fibre is the Latin square type graph of the net given by the $q$ pairwise complementary planes $\ell^\perp$. Each fibre matches its $q+1$ other fibres with the $q+1$ pencils, and two fibres are joined using the lines of the pencils they have assigned to each other (Construction~\ref{con:graph}). The eigenvalue computation (Section~\ref{sec:proof}) shows that the Fourier transform makes the adjacency matrix block diagonal with blocks of size one and two.
+Take $q+2$ \emph{fibres}, each a copy of $V=\F_q^4$. Points of $\PG(3,q)$ are one-dimensional spaces of linear forms on $V$. Fix a partition of these points into $q$ lines (the \emph{single lines}) and $q+1$ \emph{pencils}, each pencil being $q-1$ lines through a common point (Definition~\ref{def:partition}). Inside a fibre, two vectors are adjacent when their difference lies in the $2$-dimensional subspace $\ell^\perp$ of vectors annihilated by a single line $\ell$. The graph on a fibre is the Latin square type graph of the net given by these $q$ pairwise complementary subspaces. Each fibre matches its $q+1$ other fibres with the $q+1$ pencils, and two fibres are joined using the lines of the pencils they have assigned to each other (Construction~\ref{con:graph}). The eigenvalue computation (Section~\ref{sec:proof}) shows that, apart from the fibre-constant functions, the Fourier transform makes the adjacency matrix block diagonal with blocks of size one and two.
 
 \subsection*{How the graphs were found}
-We first found a graph on $405$ vertices by computer, using the five-fibre structure: an exact cover of the $40$ points of $\PG(3,3)$ by $3$ lines and $4$ pairs of intersecting lines, solved with CP-SAT. We then recognized the general pattern. The partition of $\PG(3,3)$ turns out to be unique up to $\PGL(4,3)$ (Proposition~\ref{prop:unique3}). The many non-isomorphic graphs all come from the free choices in Construction~\ref{con:graph}.
+The first graph on $405$ vertices came from a search over the case $q=3$ of Construction~\ref{con:graph}, with $q+2=5$ fibres: an exact cover of the $40$ points of $\PG(3,3)$ by $3$ lines and $4$ pairs of intersecting lines, solved with the CP-SAT solver (see also the statement on the use of AI at the end). The general construction was then extracted from that solution. The partition of $\PG(3,3)$ is unique up to $\PGL(4,3)$ (Proposition~\ref{prop:unique3}). The many non-isomorphic graphs all come from the free choices in Construction~\ref{con:graph}.
 
 %=====================================================================
-\section{Line--pencil partitions of $\PG(3,q)$}\label{sec:partition}
+\section{Line--pencil partitions of \texorpdfstring{$\PG(3,q)$}{PG(3,q)}}\label{sec:partition}
 
 Let $V=\F_q^4$ and let $V^*$ be its dual. We take $\PG(3,q)$ to be the projective space of $V^*$: points are one-dimensional subspaces $\langle\beta\rangle\le V^*$, and lines are two-dimensional subspaces. For a subspace $U\le V^*$ we write $U^\perp=\{u\in V:\beta(u)=0\text{ for all }\beta\in U\}$.
 
 \begin{definition}\label{def:partition}
 A \emph{line--pencil partition} of $\PG(3,q)$ consists of
 \begin{itemize}
-\item a set $\mathcal S$ of $q$ pairwise skew lines, and
+\item a set $\mathcal S$ of $q$ pairwise skew lines, the \emph{single lines}, and
 \item $q+1$ \emph{pencils} $\mathcal P_1,\dots,\mathcal P_{q+1}$, where each $\mathcal P_i$ is a set of $q-1$ lines through a common point $c_i$, the \emph{centre} of $\mathcal P_i$,
 \end{itemize}
 such that the point sets of the $q$ single lines and of the $q+1$ pencils partition the points of $\PG(3,q)$.
@@ -118,21 +118,21 @@ Let $\ell\in\mathcal R$. Put $P_\ell=\ell\cap m$ and let $\pi_\ell=\langle\ell,m
 The points $P_\ell$, $\ell\in\mathcal R$, are the $q+1$ points of $m$. The planes $\pi_\ell$ are the $q+1$ planes through $m$, so they partition the points off $m$. Hence the pencils $\mathcal P_\ell$ cover $m$ and every point off $\mathcal Q$ exactly once, and $\mathcal S$ covers $\mathcal Q\setminus m$.
 \end{proof}
 
-In coordinates, take $\mathcal Q:\ x_0x_3=x_1x_2$, with $\mathcal R=\{\langle(a,0,b,0),(0,a,0,b)\rangle\}$ and $\mathcal R'=\{\langle(c,d,0,0),(0,0,c,d)\rangle\}$, where $(a:b),(c:d)\in\PG(1,q)$. Take $m$ to be the member of $\mathcal R'$ with $(c:d)=(1:0)$. For odd $q$ an equivalent explicit partition is
+In coordinates, take $\mathcal Q:\ x_0x_3=x_1x_2$, with $\mathcal R=\{\langle(a,0,b,0),(0,a,0,b)\rangle\}$ and $\mathcal R'=\{\langle(c,d,0,0),(0,0,c,d)\rangle\}$, where $(a:b),(c:d)\in\PG(1,q)$. Take $m$ to be the member of $\mathcal R'$ with $(c:d)=(1:0)$. For odd $q$ another explicit partition is
 \[
 \text{single lines } \bigl\langle (1,0,t,-t^2/2),\,(0,1,-1,t)\bigr\rangle\ (t\in\F_q),
 \]
-together with the pencil with centre $(0,1,1,-c)$ and lines through $(1,0,c,b)$, $b\ne-c^2/2$, for each $c\in\F_q$, and the pencil with centre $(0,0,0,1)$ and lines through $(0,0,1,0)$ and $(0,1,a,0)$, $a\ne\pm1$. This is how the partition first appeared in our search.
+together with the pencil with centre $(0,1,1,-c)$ and lines through $(1,0,c,b)$, $b\ne-c^2/2$, for each $c\in\F_q$, and the pencil with centre $(0,0,0,1)$ and lines through $(0,0,1,0)$ and $(0,1,a,0)$, $a\ne\pm1$. This is how the partition first appeared in our search. For $q=3$ it is equivalent to the quadric partition (Proposition~\ref{prop:unique3}).
 
 \begin{proposition}\label{prop:unique3}
 Up to $\PGL(4,3)$ there is exactly one line--pencil partition of $\PG(3,3)$. Its stabilizer in $\PGL(4,3)$ has order $144$.
 \end{proposition}
 
-\begin{proof}[Proof (computer)]
-$\PGL(4,q)$ is transitive on triples of pairwise skew lines, so we may fix the three single lines. An exact-cover enumeration with CP-SAT finds exactly one completion by four pencils. Canonical forms of the coloured point--line incidence graph (bliss) confirm that the quadric partition and the explicit partition above are equivalent to it. See \texttt{code/partitions\_pg33.py}.
+\begin{proof}
+$\PGL(4,3)$ is transitive on triples of pairwise skew lines, so we may fix the three single lines. An exhaustive exact-cover enumeration with CP-SAT finds exactly one completion by four pencils. Canonical forms of the coloured point--line incidence graph (bliss) confirm that the quadric partition and the explicit partition above are equivalent to it. The stabilizer order is consistent: the completion is unique, the setwise stabilizer of the skew triple in $\PGL(4,3)$ has order $|S_3|\cdot|\PGL(2,3)|=144$, and it therefore fixes the partition. See \texttt{code/partitions\_pg33.py}.
 \end{proof}
 
-For $q\ge4$ a set of $q$ pairwise skew lines need not lie in a regulus, and a pencil need not be planar. We have not classified line--pencil partitions for $q\ge4$ (Question~\ref{q:partitions}).
+For $q\ge4$ we do not know whether the single lines of a line--pencil partition always lie in a regulus, or whether a pencil can be non-planar. We have not classified line--pencil partitions for $q\ge4$ (Question~\ref{q:partitions}).
 
 %=====================================================================
 \section{The construction}\label{sec:construction}
@@ -143,7 +143,7 @@ Fix a line--pencil partition $(\mathcal S;\mathcal P_1,\dots,\mathcal P_{q+1})$ 
 \item For each $x\in\Omega$, a bijection $p_x$ from $\Omega\setminus\{x\}$ to the set of pencils.
 \item For each unordered pair $\{x,y\}$, an order $x<y$, an element $c_{xy}\in\F_q$, and the label set $L_{xy}=\F_q\setminus\{c_{xy}\}$. At each end $z\in\{x,y\}$, with $z'$ the other end:
   \begin{itemize}
-  \item a nonzero form $s_z$ spanning the centre of $p_z(z')$;
+  \item a nonzero form $s_z=s_z^{\{x,y\}}$ spanning the centre of $p_z(z')$;
   \item a bijection $a\mapsto\ell_{z,a}$ from $L_{xy}$ to the $q-1$ lines of $p_z(z')$;
   \item for each $a\in L_{xy}$, a form $t_{z,a}\in\ell_{z,a}\setminus\langle s_z\rangle$.
   \end{itemize}
@@ -156,7 +156,7 @@ The adjacency is as follows.
 s_y(v)-s_x(u)=a\qquad\text{and}\qquad t_{y,a}(v)=t_{x,a}(u).
 \end{equation}
 \end{itemize}
-Call the resulting graph $\Gamma$.
+Call the resulting graph $\Gamma$. The forms $s_z$, the lines $\ell_{z,a}$ and the forms $t_{z,a}$ depend on the pair $\{x,y\}$ as well as on the end $z$; fibre $x$ has a different centre form for each of its $q+1$ partners. Every formula below involves a single pair, so we suppress the pair from the notation.
 \end{construction}
 
 \begin{lemma}\label{lem:degree}
@@ -175,10 +175,10 @@ Fix $(x,u)$ and a fibre $y\ne x$. For each label $a$, condition~\eqref{eq:cross}
 Fix a nontrivial additive character $\psi$ of $\F_q$. For $\beta\in V^*$ let $\chi_\beta(u)=\psi(\beta(u))$; these are the $q^4$ characters of $V$. For $x\in\Omega$ let $e_x\otimes\chi_\beta$ denote the function on $\Omega\times V$ that equals $\chi_\beta$ on fibre $x$ and $0$ elsewhere. These functions form a basis. We write $A$ for the adjacency matrix acting on functions by $(Af)(w)=\sum_{w'\sim w}f(w')$.
 
 \begin{lemma}\label{lem:coset}
-Let $U\le V^*$ be two-dimensional with basis $\gamma_1,\gamma_2$, let $g_1,g_2\in\F_q$, and let $X=\{u\in V:\gamma_1(u)=g_1,\ \gamma_2(u)=g_2\}$. For $\beta\in V^*$,
+Let $U\le V^*$ be two-dimensional with basis $\gamma_1,\gamma_2$, let $b_1,b_2\in\F_q$, and let $X=\{u\in V:\gamma_1(u)=b_1,\ \gamma_2(u)=b_2\}$. For $\beta\in V^*$,
 \[
 \sum_{u\in X}\psi(\beta(u))=
-\begin{cases} q^2\,\psi(\theta_1g_1+\theta_2g_2), & \beta=\theta_1\gamma_1+\theta_2\gamma_2\in U,\\ 0, & \beta\notin U.\end{cases}
+\begin{cases} q^2\,\psi(\eta_1b_1+\eta_2b_2), & \beta=\eta_1\gamma_1+\eta_2\gamma_2\in U,\\ 0, & \beta\notin U.\end{cases}
 \]
 \end{lemma}
 
@@ -186,11 +186,11 @@ Let $U\le V^*$ be two-dimensional with basis $\gamma_1,\gamma_2$, let $g_1,g_2\i
 $X$ is a coset of $U^\perp$ and $|X|=q^2$. If $\beta\in U$, then $\beta$ is constant on $X$ with the stated value. Otherwise $\beta$ is nonconstant on $U^\perp$, and the sum of a nontrivial character over a subgroup is zero.
 \end{proof}
 
-\textbf{Inside a fibre.} Let $N$ be the adjacency matrix of a fibre. For $\beta\in V^*$,
+\textbf{Inside a fibre.} Let $N$ be the adjacency matrix of a fibre. For $\beta\in V^*\setminus\{0\}$,
 \[
 N\chi_\beta=\sum_{\ell\in\mathcal S}\Bigl(\sum_{w\in\ell^\perp}\chi_\beta(w)-1\Bigr)\chi_\beta=\bigl(q^2\,[\beta\in\textstyle\bigcup\mathcal S]-q\bigr)\chi_\beta ,
 \]
-because $\beta\in\ell$ for at most one $\ell\in\mathcal S$. Here $[\beta\in\bigcup\mathcal S]$ is $1$ if $\beta$ lies on one of the single lines, as a vector of $V^*$, and $0$ otherwise. So $\chi_0$ has eigenvalue $q(q^2-1)$, a nonzero $\beta$ on a single line has eigenvalue $q^2-q$, and every other $\beta$ has eigenvalue $-q$.
+because $\beta\in\ell$ for at most one $\ell\in\mathcal S$. Here $[\beta\in\bigcup\mathcal S]$ is $1$ if $\beta$ lies on one of the single lines, as a vector of $V^*$, and $0$ otherwise. So a nonzero $\beta$ on a single line has eigenvalue $q^2-q$, and every other nonzero $\beta$ has eigenvalue $-q$. For $\beta=0$ the eigenvalue is the degree $q(q^2-1)$.
 
 \textbf{Between two fibres.} Let $x<y$ and let $M$ be the block of $A$ with rows indexed by fibre $y$ and columns by fibre $x$. Fix $v$. By~\eqref{eq:cross},
 \[
@@ -232,45 +232,47 @@ Thus the description is symmetric in $x$ and $y$: the block from either fibre to
 with eigenvalues $-q\pm q^2$. Since $p_x$ and $\varphi$ are bijections, every pencil character of every fibre lies in exactly one such pair.
 \end{itemize}
 
-So $A$ has eigenvalues $k$ (simple), $r=q^2-q$ and $s=-q^2-q$. The multiplicity of $s$ is the number of pairs: $\binom{q+2}{2}$ choices of $\{x,y\}$, times the $(q^2-q+1)(q-1)$ nonzero vectors on a pencil. This gives $g=\tfrac12(q+2)(q-1)(q^3+1)$. A connected regular graph with exactly three distinct eigenvalues is strongly regular with $\mu=k+rs$ and $\lambda=\mu+r+s$~\cite{BvM2022}. Here
+So $A$ has eigenvalues $k$ (simple), $\theta_1=q^2-q$ and $\theta_2=-q^2-q$. The multiplicity of $\theta_2$ is the number of pairs: $\binom{q+2}{2}$ choices of $\{x,y\}$, times the $(q^2-q+1)(q-1)$ nonzero vectors on a pencil. This gives $g=\tfrac12(q+2)(q-1)(q^3+1)$, and $f=(q+1)+(q+2)q(q^2-1)+g=\tfrac12q(q+1)^2(q^2+q-1)$. Since $k$ is a simple eigenvalue, $\Gamma$ is connected, and a connected regular graph with exactly three distinct eigenvalues is strongly regular with $\mu=k+\theta_1\theta_2$ and $\lambda=\mu+\theta_1+\theta_2$~\cite{BvM2022}. Here
 \[
 \mu=q(q-1)(q+1)^2-q^2(q^2-1)=q(q^2-1),\qquad \lambda=q(q^2-1)-2q=q(q^2-3).
 \]
 This proves Theorem~\ref{thm:main}. \qed
 
 \begin{remark}
-The proof uses only that $L_{xy}$ is the complement of one element of $\F_q$, the same at both ends. Every other choice in Construction~\ref{con:graph} is free. In particular, the labellings $a\mapsto\ell_{z,a}$ at the two ends of a pair are independent. The single lines need not come from a regulus, and the pencils need not be planar.
+The proof uses only that $s_z$ spans the centre of the pencil and that the $q-1$ lines at the two ends of a pair are indexed by the same $q-1$ distinct elements of $\F_q$. Every other choice in Construction~\ref{con:graph} is free. In particular, the labellings $a\mapsto\ell_{z,a}$ at the two ends of a pair are independent. The single lines need not come from a regulus, and the pencils need not be planar.
 \end{remark}
 
 \begin{remark}[Dimension]
-One can run the same argument with fibres $\F_q^{2d}$, single $(d-1)$-spaces and ``pencils'' of $d$-spaces of $V^*$ through a common $(d-1)$-space, with labels in $\F_q^{d-1}$ minus a point. Matching the eigenvalue of the fibre-constant functions forces $q^{d-1}$ single spaces. Counting points then gives $q+(q-1)/(q^{d-1}-1)$ for the number of pencils, which is an integer only for $d=2$. So among constructions of this shape, $\PG(3,q)$ is the only one.
+One can run the same argument with fibres $\F_q^{2d}$, with $m$ single subspaces of $V^*$ of vector dimension $d$, and with ``pencils'' of $d$-dimensional subspaces containing a common $(d-1)$-dimensional subspace, labelled by $\F_q^{d-1}$ minus a point. The nonconstant characters then have eigenvalues $q^d-m$ and $-q^d-m$. The fibre-constant functions have eigenvalue $m(q^d-1)-(q^{d-1}-1)q^d$, and this must equal one of the two. The first choice forces $m=q^{d-1}$, and counting points gives $(q^d-1)/(q^{d-1}-1)$ pencils, an integer only for $d=2$. The second forces $m=q^{d-1}-2$; a scan of the corresponding point count for $q<2000$ and $d\le11$ finds an integer only for $(q,d)=(2,2)$, which gives an $\srg(96,20,4,4)$ on six fibres $\F_2^4$ with no single lines and five one-line pencils from a spread. So $d=2$ is forced, and $m=q$ except for the case $(q,m)=(2,0)$.
 \end{remark}
 
 %=====================================================================
 \section{Properties}\label{sec:props}
 
 \subsection*{Delsarte cliques and partial geometries}
-The Delsarte bound gives $\omega(\Gamma)\le1-k/s=q^2$~\cite{Delsarte1973}. The cosets of the planes $\ell^\perp$, $\ell\in\mathcal S$, inside each fibre are $q^2$-cliques, so they are Delsarte cliques. There are $(q+2)q^3$ of them. A partial geometry $\pg(q^2-1,q^2+q-1,q-1)$ with collinearity graph $\Gamma$ would need every edge to lie in a $q^2$-clique.
+The Delsarte bound gives $\omega(\Gamma)\le1-k/\theta_2=q^2$~\cite{Delsarte1973}. The cosets of the subspaces $\ell^\perp$, $\ell\in\mathcal S$, inside each fibre are $q^2$-cliques, so they are Delsarte cliques. There are $(q+2)q^3$ of them. A partial geometry $\pg(q^2-1,q^2+q-1,q-1)$ with collinearity graph $\Gamma$ would need every edge to lie in a $q^2$-clique.
 
-\begin{proposition}[computer]\label{prop:cliques}
-In each graph checked, no edge between different fibres lies in a $q^2$-clique, for $q=3$ and $q=4$. The largest clique through such an edge has $5$ vertices for $q=3$ and $9$ for $q=4$. For $q=5$ the same holds for a random sample of $20000$ cross edges, with largest clique $8$. For $q=2$, cross edges do lie in $4$-cliques.
+\begin{proposition}\label{prop:cliques}
+We computed the largest clique through every edge between different fibres in three graphs for $q=3$ (the graph first found by search, the graph from the explicit partition with the fixed choices of the original script, and the graph from the quadric partition with canonical choices) and in one graph for $q=4$ (quadric partition, canonical choices). None lies in a $q^2$-clique; the largest clique through such an edge has $5$ vertices for $q=3$ and $9$ for $q=4$. For one graph with $q=5$, a random sample of $20000$ cross edges gives the same conclusion, with largest clique $8$. For $q=2$, cross edges do lie in $4$-cliques.
 \end{proposition}
 
-So for $q\in\{3,4,5\}$ these graphs are not geometric, and the existence of a partial geometry $\pg(8,11,2)$ remains open. In each fibre the Delsarte cliques of the graph are then exactly the $q^3$ cosets of the net, so the fibres are determined by the graph.
+So these graphs are not geometric. In the graphs checked for $q\in\{3,4\}$ every Delsarte clique lies inside a fibre.
 
 \subsection*{Many non-isomorphic graphs}
-For $q=3$, the partition is unique (Proposition~\ref{prop:unique3}), but the choices in Construction~\ref{con:graph} are numerous. We drew all choices at random and computed canonical forms with bliss. The $1000$ random members we generated are pairwise non-isomorphic. Of these, $991$ have trivial automorphism group and $9$ have $|\Aut\Gamma|=3$. The graph first found by search and the graph from the explicit partition with the most symmetric choices both have $|\Aut\Gamma|=3$. They contain $72{,}738$ and $71{,}685$ four-cliques respectively. A proof of a lower bound on the number of isomorphism classes, growing with $q$, would need the automorphisms of the fibre nets, and we leave it open.
+For $q=3$, the partition is unique (Proposition~\ref{prop:unique3}), but the choices in Construction~\ref{con:graph} are numerous. We drew all choices at random and computed canonical forms with bliss. The $1000$ random members we generated are pairwise non-isomorphic. Of these, $991$ have trivial automorphism group and $9$ have $|\Aut\Gamma|=3$. The graph first found by search and the graph from the explicit partition with the fixed choices of the original script both have $|\Aut\Gamma|=3$; their four-clique counts, $72{,}738$ and $71{,}685$, show that they are not isomorphic. The graph from the quadric partition with the canonical choices of our code has trivial automorphism group. A proof of a lower bound on the number of isomorphism classes, growing with $q$, would need the automorphisms of the fibre nets, and we leave it open.
 
 %=====================================================================
 \section{Comparison with known constructions}\label{sec:known}
 
-The parameters satisfy $\lambda-\mu=r+s=-2q$, $v$ is odd for odd $q$, and $v=(q+2)q^4$ is not a prime power for odd $q$. These facts rule out each of the following known families for $q\ge3$. In each case we compared the parameter formulas with ours and with those of the complement.
+We compared the parameters with the families below, for $q\ge3$, using the following invariants: $\lambda-\mu=\theta_1+\theta_2=-2q$, $\theta_1-\theta_2=2q^2$, and $v=(q+2)q^4$, which is not a prime power for $q\ge3$ (for odd $q$, $q+2$ is odd and coprime to $q$; for $q=2^e$ with $e\ge2$, $q+2=2(2^{e-1}+1)$ has an odd factor).
 \begin{itemize}
-\item The Wallis and Fon-Der-Flaass constructions from affine designs~\cite{Wallis1971,FonDerFlaass2002}, and Muzychuk's generalization~\cite{Muzychuk2007}. Their graphs also consist of fibres joined along parallel classes, but each pair of fibres is joined through a single parallel class. Here each pair is joined through the $q-1$ lines of a pencil. Fon-Der-Flaass's family with parameters $(n^3,(n-1)(n+2),n-2,n+2)$ meets ours only at $n=4$, $q=2$. The same holds for the $\GQ(q-1,q+1)$ graphs from hyperovals, which have $\lambda-\mu=-4$.
-\item The known proper partial geometries~\cite{DeClerckVanMaldeghem1995,BvM2022}: those from maximal arcs, De Clerck--Dye--Thas, Thas, van Lint--Schrijver, Haemers, Mathon, and Mathon--Kuijken. None has the parameters $\pg(q^2-1,q^2+q-1,q-1)$ for $q\ge3$.
-\item Cayley graphs on $\F_q^n$ and polar-space graphs: $v$ is a prime power, or a polar point count, in those cases.
+\item \emph{Wallis, Fon-Der-Flaass and Muzychuk}~\cite{Wallis1971,FonDerFlaass2002,Muzychuk2007}. These graphs also consist of fibres joined along parallel classes of affine designs, but each pair of fibres is joined through a single parallel class, whereas here each pair is joined through the $q-1$ lines of a pencil. The graphs of~\cite[Theorem~3.2]{Muzychuk2007}, which include the Wallis graphs and Fon-Der-Flaass's main construction, have nonprincipal eigenvalues $\kappa\sigma$ and $-\kappa$, where $\kappa$ is Muzychuk's block size and $\sigma+1$ his line size, both positive integers. For our graphs this would need $\sigma=(q-1)/(q+1)$, and for the complements $\sigma=(q^2+q-1)/(q^2-q+1)$; neither is an integer. For the remaining series of~\cite[Table~1]{Muzychuk2007}, and for~\cite[Theorems~3.3, 4.1 and 4.2]{Muzychuk2007}, the eigenvalues and the number of vertices do not match ours for $q\ge3$. Fon-Der-Flaass's construction with $\GQ(n-1,n+1)$ parameters is covered by the item on generalized quadrangles below.
+\item \emph{Latin square type graphs} $\mathrm{LS}_m(N)$ and $\mathrm{NL}_m(N)$ have $v=N^2$ and $\theta_1-\theta_2=N$. Here this would give $N=2q^2$ and $v=4q^4$, which equals $(q+2)q^4$ only for $q=2$.
+\item \emph{Generalized quadrangles} $\GQ(q-1,q+1)$, for example from hyperovals, have $\lambda-\mu=-4$, which differs from $-2q$ for $q\ge3$.
+\item \emph{Known proper partial geometries}~\cite{DeClerckVanMaldeghem1995,BvM2022}: those from maximal arcs, De Clerck--Dye--Thas, Thas, van Lint--Schrijver, Haemers, Mathon, and Mathon--Kuijken. None has the parameters $\pg(q^2-1,q^2+q-1,q-1)$ for $q\ge3$.
+\item \emph{Cayley graphs on $\F_q^n$}, including the graphs from projective two-weight codes, have a prime power number of vertices.
 \end{itemize}
-The line-incidence Fourier method is close in spirit to Kova\v{l}'s construction of conference graphs. \todo{cite Kova\v{l} if and when public; ask before citing}.
+Our approach adapts the analysis by characters of the fibres in Kova\v{l}'s construction of a conference graph $\srg(833,416,207,208)$~\cite{Koval833}, which develops a template of J.~Yip (see~\cite{Koval833}). There the fibres are copies of $\F_{49}$ carrying Paley graphs, two fibres are joined by an incidence between $\F_7$-linear forms, and the characters of the fibre group split the Seidel matrix into blocks of size four, one for each four-cycle of a cover of $K_{17}$. In our construction the fibres are joined through the lines of a pencil rather than a single pair of forms, and the line--pencil partition makes the nonconstant characters fall into blocks of size at most two.
 
 %=====================================================================
 \section{Questions}
@@ -288,19 +290,23 @@ Does a partial geometry $\pg(8,11,2)$ exist? More generally, does some choice in
 \end{question}
 
 %=====================================================================
-\section{Computations}\label{sec:computations}\label{sec:data}
+\section{Computations}\label{sec:computations}
 
-The code and graphs are in the accompanying repository \url{https://github.com/dylan-plummer/srg405}. All checks below were run with code written independently of the original search code.
+The code and graphs are available at
+\begin{center}\url{https://github.com/dylan-plummer/srg405}.\end{center}
+The checks below use code written independently of the original search code.
 \begin{itemize}
 \item \textbf{Graphs checked on all pairs} (verifying $A^2=kI+\lambda A+\mu(J-I-A)$):
   \begin{itemize}
   \item the $405$-vertex graph found by the search and its complement, and the graph from the explicit partition;
   \item $20$ random members on $405$ vertices;
   \item members for $q=2$ and $q=4$;
-  \item members for $q=5$ and for $q=7$ ($21609$ vertices, $2.3\times10^8$ pairs), with the explicit and with the quadric partition, and with canonical and with random choices.
+  \item for $q=5$, one member with the explicit partition and canonical choices and one with the quadric partition and random choices;
+  \item for $q=7$ ($21609$ vertices, $2.3\times10^8$ pairs), one member with the explicit partition and canonical choices and one with the quadric partition and random choices.
   \end{itemize}
 \item \textbf{Graphs checked on sampled rows} (complete rows of $A^2$ at $30$--$40$ random vertices, at least one per fibre):
   \begin{itemize}
+  \item $q=7$, explicit partition with random choices;
   \item $q=8$ ($40960$ vertices);
   \item $q=9$ ($72171$ vertices; $\F_9=\F_3[i]$).
   \end{itemize}
@@ -308,7 +314,7 @@ The code and graphs are in the accompanying repository \url{https://github.com/d
 \end{itemize}
 
 \subsection*{Use of AI}
-An AI assistant was used for the search and verification programs and a first draft of the text. \todo{author to confirm and finalize this statement.}
+An AI assistant was used for the search and verification programs and a first draft of the text. Specifically, the first construction was proposed by GPT-6.1 Sol and further audited by Claude Opus 5.5 which the author worked with to draft the first version of the manuscript.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}

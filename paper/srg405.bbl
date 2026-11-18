@@ -1,4 +1,4 @@
-\begin{thebibliography}{9}
+\begin{thebibliography}{10}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -43,6 +43,12 @@ W.~H. Haemers and E.~Spence.
 J.~W.~P. Hirschfeld.
 \newblock \emph{Finite Projective Spaces of Three Dimensions}.
 \newblock Oxford University Press, 1985.
+
+\bibitem[Kova{\v{l}}(2026)]{Koval833}
+Anton Kova{\v{l}}.
+\newblock A strongly regular graph with parameters $(833,416,207,208)$.
+\newblock Preprint, version 1.0, October 2026.
+\newblock URL \url{https://doi.org/10.5281/zenodo.23771335}.
 
 \bibitem[Muzychuk(2007)]{Muzychuk2007}
 Mikhail Muzychuk.
