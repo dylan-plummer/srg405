@@ -1,0 +1,6 @@
+partitions of PG(3,3) into 3 lines + 4 pencils with the 3 lines fixed: 1
+classes up to PGL(4,3): 1
+  class 9436d6164f478f61: 1 completions of the fixed triple, stabiliser order 144
+quadric partition class: 9436d6164f478f61
+explicit formula partition class: 9436d6164f478f61
+certificate keys: ['status', 'seconds', 'lines', 'intersecting_pairs', 'diagonal_lines', 'edge_pairs', 'parameters']

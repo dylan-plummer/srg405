@@ -1,0 +1,2 @@
+q=8 seed=None quadric=True: built srg(40960, 4536, 488, 504) candidate in 32s
+q=8 seed=None quadric=True: SAMPLE 30 full rows of A^2 verified (30 x 40960 pairs, 40s)

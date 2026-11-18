@@ -1,0 +1,2 @@
+q=9 seed=None: built srg(72171, 7200, 702, 720) candidate in 91s
+q=9 seed=None: SAMPLE 40 full rows of A^2 verified (40 x 72171 pairs, 108s)

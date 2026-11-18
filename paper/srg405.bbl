@@ -1,0 +1,60 @@
+\begin{thebibliography}{9}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Brouwer(2026)]{BrouwerTable}
+Andries~E. Brouwer.
+\newblock Parameters of strongly regular graphs.
+\newblock \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}, 2026.
+\newblock Accessed 18 November 2026.
+
+\bibitem[Brouwer and Van~Maldeghem(2022)]{BvM2022}
+Andries~E. Brouwer and Hendrik Van~Maldeghem.
+\newblock \emph{Strongly Regular Graphs}, volume 182 of \emph{Encyclopedia of
+  Mathematics and its Applications}.
+\newblock Cambridge University Press, 2022.
+
+\bibitem[De~Clerck and Van~Maldeghem(1995)]{DeClerckVanMaldeghem1995}
+F.~De~Clerck and H.~Van~Maldeghem.
+\newblock Some classes of rank 2 geometries.
+\newblock In F.~Buekenhout, editor, \emph{Handbook of Incidence Geometry},
+  pages 433--475. North-Holland, 1995.
+
+\bibitem[Delsarte(1973)]{Delsarte1973}
+P.~Delsarte.
+\newblock An algebraic approach to the association schemes of coding theory.
+\newblock \emph{Philips Res. Reports Suppl.}, 10, 1973.
+
+\bibitem[Fon-Der-Flaass(2002)]{FonDerFlaass2002}
+D.~G. Fon-Der-Flaass.
+\newblock New prolific constructions of strongly regular graphs.
+\newblock \emph{Adv. Geom.}, 2:\penalty0 301--306, 2002.
+
+\bibitem[Haemers and Spence(2001)]{HaemersSpence2001}
+W.~H. Haemers and E.~Spence.
+\newblock The pseudo-geometric graphs for generalized quadrangles of order
+  $(3,t)$.
+\newblock \emph{European J. Combin.}, 22:\penalty0 839--845, 2001.
+
+\bibitem[Hirschfeld(1985)]{Hirschfeld1985}
+J.~W.~P. Hirschfeld.
+\newblock \emph{Finite Projective Spaces of Three Dimensions}.
+\newblock Oxford University Press, 1985.
+
+\bibitem[Muzychuk(2007)]{Muzychuk2007}
+Mikhail Muzychuk.
+\newblock A generalization of {W}allis--{F}on-{D}er-{F}laass construction of
+  strongly regular graphs.
+\newblock \emph{J. Algebraic Combin.}, 25:\penalty0 169--187, 2007.
+\newblock \doi{10.1007/s10801-006-0030-7}.
+
+\bibitem[Wallis(1971)]{Wallis1971}
+W.~D. Wallis.
+\newblock Construction of strongly regular graphs using affine designs.
+\newblock \emph{Bull. Austral. Math. Soc.}, 4:\penalty0 41--49, 1971.
+\newblock \doi{10.1017/S0004972700046244}.
+
+\end{thebibliography}

@@ -1,0 +1,3 @@
+srg405_96_18_24_search.g6: |Aut|=3 orbits={1: 81, 3: 108} 4-cliques=72738 omega=9 canon=a65f063d6624c641
+srg405_96_18_24_formula.g6: |Aut|=3 orbits={1: 81, 3: 108} 4-cliques=71685 omega=9 canon=aa94bc263699df81
+srg405_96_18_24_quadric.g6: |Aut|=1 orbits={1: 405} 4-cliques=72090 omega=9 canon=a15a50ed2ff9a426

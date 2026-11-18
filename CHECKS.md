@@ -1,0 +1,41 @@
+# Checks
+
+Each claim in the paper and the log that supports it (`checks/logs/`). All checks were run on 18 November 2026 with
+the srg conda environment (Python 3.12, numpy 2.3, python-igraph 1.0, OR-Tools 9.15).
+
+The verification code in `code/` is independent of the original search code in `original/`. It was written from the
+mathematical description only and shares no code with the original scripts. In `code/fibre_srg.py`, all free choices
+of the construction can be drawn at random from a seed.
+
+## Strong regularity
+
+| claim | check | log |
+|---|---|---|
+| The three original 405 graph files are SRGs | `verify_all.sh` (all 81,810 pairs each) | `checks/verify_all.out` |
+| 20 random q=3 members, the quadric member, q=2 and q=4 | `verify_all.sh` | `checks/verify_all.out` |
+| q=3, 5: explicit and quadric partition; canonical and random choices | `check_srg` on all pairs | (interactive; repeat with `check_large.py 5 full`) |
+| q=7 (21,609 vertices): explicit partition with canonical choices; quadric partition with random choices (seed 3) | all 233,463,636 pairs | `q7_full.log`, `q7_quadric_seed3_full.log` |
+| q=7, random choices (seed 11) | 30 full rows of A² | `q7_sample_seed11.log` |
+| q=8 (40,960 vertices), quadric | 30 full rows of A² (at least one per fibre) | `q8_quadric_sample.log` |
+| q=9 (72,171 vertices, F_9), explicit; and quadric with random choices | 40 or 30 full rows of A² | `q9_sample.log`, `q9_quadric_seed5_sample.log` |
+| The original search witness is rebuilt from its certificate | `original/five_fibres405.py --certificate`, byte-identical graph6 | (interactive) |
+
+## Structure
+
+| claim | check | log |
+|---|---|---|
+| The quadric partition is valid for q ∈ {2,3,4,5,7,8,9}; the explicit partition for q ∈ {3,5,7,9,27} | `check_partition` | (interactive) |
+| PG(3,3) has exactly one line–pencil partition up to PGL(4,3), with stabiliser of order 144; the quadric and explicit partitions are in that class | `partitions_pg33.py` (CP-SAT enumeration with the skew triple fixed; bliss canonical forms with colours) | `partitions_pg33.log` |
+| No cross edge lies in a q²-clique: q=3 (all three witnesses), q=4 (all 184,320 cross edges), q=5 (20,000 sampled) | `delsarte_cliques.py` | `delsarte_q3.log`, `delsarte_q4.log`, `delsarte_q5_sample.log` |
+| For q=2, cross edges do lie in 4-cliques (GQ(3,5) case) | `delsarte_cliques.py` | `delsarte_q2.log` |
+| \|Aut\|, four-clique counts and ω of the 405 witnesses | `invariants405.py` (bliss) | `invariants405.log` |
+| 1000 random q=3 members are pairwise non-isomorphic (991 with \|Aut\| = 1, 9 with \|Aut\| = 3) | `prolific405.py` (bliss canonical form; self-test under random relabelling) | `prolific405.jsonl` |
+
+## Bugs found and fixed while checking
+
+- In the first version of `partitions_pg33.py`, the colour vector was carried incorrectly through the canonical
+  permutation, so isomorphic coloured graphs got different hashes. It now attaches the colours as a vertex attribute,
+  which `permute_vertices` carries along; the fix was tested by hashing under random relabelling. The uncoloured hash
+  in `invariants405.py` and `prolific405.py` was not affected (`prolific405.py` self-tests this at start-up).
+- A late-binding generator in the same script passed the wrong pencil centres. It was fixed before any result was
+  recorded.
