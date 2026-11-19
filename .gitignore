@@ -4,3 +4,5 @@ paper/*.aux
 paper/*.log
 paper/*.out
 paper/*.blg
+code/pairs_q*.npz
+pairs_q*.npz

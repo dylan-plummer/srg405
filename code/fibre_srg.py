@@ -11,7 +11,8 @@ Graph: q+2 fibres, each a copy of V.
   * for i < j with assigned pencils P (at i) and P' (at j): centre forms s_i, s_j; the q-1 lines of each pencil are
     labelled by L = F_q minus {c0}; t_{i,a} is a form on line a of P independent of s_i (same at j).
     u in fibre i ~ v in fibre j iff  s_j(v) - s_i(u) = a  and  t_{j,a}(v) = t_{i,a}(u)  for some a in L.
-Claim: srg((q+2)q^4, (q^2-1)(q^2+q), q(q^2-3), q(q^2-1)) for every choice of assignment, labels, c0 and forms.
+Claim: srg((q+2)q^4, (q^2-1)(q^2+q), q(q^2-3), q(q^2-1)) for every choice of assignment, labels, c0 and forms,
+and also with offsets (offsets=True): t_{j,a}(v) = t_{i,a}(u) + tau_a with arbitrary tau_a in F_q.
 
 Fields: F_p and F_{p^e} via an irreducible polynomial (elements are ints 0..q-1 in base p).
 """
@@ -119,7 +120,7 @@ def parameters(q):
 class Construction:
     """Builds neighbour lists.  rng=None gives the canonical choices; otherwise all free choices are random."""
 
-    def __init__(self, q, rng=None, partition=None):
+    def __init__(self, q, rng=None, partition=None, offsets=False):
         if partition == "quadric":
             partition = quadric_partition(GF(q))
         F = self.F = GF(q)
@@ -161,7 +162,10 @@ class Construction:
                     # replace each arm by a random other form on its line, independent of the centre
                     arms = [F.vec_add(F.vec_scale(rng.choice(nz), arm), F.vec_scale(rng.randrange(q), centre)) for arm in arms]
                 ends.append((ev(centre), [ev(arm) for arm in arms]))
-            self.cross[(i, j)] = (labels, ends)
+            # offsets (Remark in Section 4 of the paper): t_{j,a}(v) = t_{i,a}(u) + tau_a; drawn only when requested,
+            # so that offsets=False reproduces the earlier graphs seed by seed
+            taus = [rng.randrange(q) for _ in labels] if (offsets and rng is not None) else [0] * len(labels)
+            self.cross[(i, j)] = (labels, ends, taus)
 
     def neighbours(self, fibre, u):
         q, n, F = self.q, self.n, self.F
@@ -176,16 +180,18 @@ class Construction:
             if other == fibre:
                 continue
             i, j = min(fibre, other), max(fibre, other)
-            labels, ends = self.cross[(i, j)]
+            labels, ends, taus = self.cross[(i, j)]
             me, them = (ends[0], ends[1]) if fibre == i else (ends[1], ends[0])
             s_me, t_me = me; s_th, t_th = them
             hit = np.zeros(n, dtype=bool)
-            for a, tm, tt in zip(labels, t_me, t_th):
+            for a, tm, tt, tau in zip(labels, t_me, t_th, taus):
                 if fibre == i:     # s_j(v) - s_i(u) = a
                     want = F.add[s_me[u], a]
                 else:              # u in fibre j: s_j(u) - s_i(v) = a  ->  s_i(v) = s_j(u) - a
                     want = F.sub(s_me[u], a)
-                hit |= (s_th == want) & (tt == tm[u])
+                # t_{j,a}(v) = t_{i,a}(u) + tau  (fibre == i: v in j);  t_{i,a}(v) = t_{j,a}(u) - tau  (fibre == j: v in i)
+                tw = F.add[tm[u], tau] if fibre == i else F.sub(tm[u], tau)
+                hit |= (s_th == want) & (tt == tw)
             out.append(other * n + np.nonzero(hit)[0])
         return np.concatenate(out)
 

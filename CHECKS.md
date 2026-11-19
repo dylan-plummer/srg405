@@ -31,6 +31,24 @@ of the construction can be drawn at random from a seed.
 | \|Aut\|, four-clique counts and ω of the 405 graphs | `invariants405.py` (bliss) | `invariants405.log` |
 | 1000 random q=3 members are pairwise non-isomorphic (991 with \|Aut\| = 1, 9 with \|Aut\| = 3) | `prolific405.py` (bliss canonical form; self-test under random relabelling) | `prolific405.jsonl` |
 
+## Isomorphism count and Delsarte cliques (Section 5, Remark 4.3), 19 November 2026
+
+Logs: `count405_quick.log`, `count405_pairs_local.log`, `classes_q2.log`.
+
+| claim | check | log |
+|---|---|---|
+| Graphs with offsets are SRGs (Remark 4.3) | 20 members each for q = 2, 3, 2 for q = 4, 1 for q = 5, all pairs (`count405.py srg`); `offsets=False` reproduces all 21 published 405 graphs seed by seed | `count405_quick.log` |
+| Prop. 5.5: one pair gives exactly 4320 bipartite graphs (7776 with offsets) for each of the 16 pencil pairs; no graph arises from two pencil pairs | exhaustive over the 3·144² choices (× 9 offsets), `count405.py pairs`; independently re-implemented by a reviewer from the paper's text, same numbers | `count405_pairs_local.log` |
+| Lemma 5.2, conclusions of steps (i) and (ii), on every one of the 16·7776 bipartite graphs, both sides | common neighbours of an internal edge in the other fibre: ≤ 3, no internal edge among them; a vertex has ≤ 2 neighbours on a block (`count405.py local`) | `count405_pairs_local.log` |
+| Lemma 5.1: cliques of Δ not in a block have ≤ q vertices | all maximal cliques through 0: max 3 (q = 3, both partitions), 5 (q = 5) | `count405_quick.log` |
+| \|Aut Δ\| = 23328, all affine | bliss order; 288 linear maps permuting the three subspaces counted directly, 81 · 288 = 23328 | `count405_quick.log` |
+| Theorem 5.6 arithmetic | exact fractions: 2³⁷3²⁴/5 ≈ 7.76·10²¹ and 2³⁷3⁴5⁹ ≈ 2.17·10¹⁹ | `count405_quick.log` |
+| Prop. 5.4 (with offsets): largest clique through a cross edge 5; exactly 135 9-cliques | 5 random q = 3 members with offsets, every cross edge | `count405_quick.log` |
+| Remark 5.7: q = 2 gives exactly 6 classes (with or without offsets) | `classes_q2.py`: 5,308,416 translation-normalised graphs, bliss canonical forms (self-tested); 3000 + 3000 random members from `fibre_srg.py` fall into these 6 classes and meet all of them | `classes_q2.log` |
+
+The proofs of Lemmas 5.1, 5.2, Corollary 5.3 and Theorem 5.6 were checked by an independent reviewer (no errors; the
+wording fixes it suggested are in the text).
+
 ## Bugs found and fixed while checking
 
 - In the first version of `partitions_pg33.py`, the colour vector was carried incorrectly through the canonical

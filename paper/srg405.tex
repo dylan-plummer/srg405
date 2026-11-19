@@ -41,7 +41,7 @@ For every prime power $q$ we construct strongly regular graphs with parameters
 \[
 \bigl((q+2)q^4,\ (q^2-1)(q^2+q),\ q(q^2-3),\ q(q^2-1)\bigr).
 \]
-For $q=3$ these are $(405,96,18,24)$. No graph with these parameters or with the complementary parameters $(405,308,235,231)$ was known. The vertex set consists of $q+2$ copies of $\F_q^4$, and the input is a partition of the points of $\PG(3,q)$ into $q$ lines and $q+1$ pencils of $q-1$ concurrent lines, which exists for every $q$ by a construction from a hyperbolic quadric. In the proof, a character sum computation shows that every nontrivial character of a fibre is either an eigenvector or is coupled to exactly one character of exactly one other fibre. The construction has many free parameters; for $q=3$, $1000$ random choices gave $1000$ pairwise non-isomorphic graphs, almost all with trivial automorphism group. The graphs we tested for $q\in\{3,4,5\}$ are not geometric, so they do not give a partial geometry $\pg(8,11,2)$.
+For $q=3$ these are $(405,96,18,24)$. No graph with these parameters or with the complementary parameters $(405,308,235,231)$ was known. The vertex set consists of $q+2$ copies of $\F_q^4$, and the input is a partition of the points of $\PG(3,q)$ into $q$ lines and $q+1$ pencils of $q-1$ concurrent lines, which exists for every $q$ by a construction from a hyperbolic quadric. In the proof, a character sum computation shows that every nontrivial character of a fibre is either an eigenvector or is coupled to exactly one character of exactly one other fibre. For $q\ge3$, if the single lines lie in a regulus (as they always do for $q=3$), no edge between two fibres lies in a Delsarte clique. So the graphs are not geometric, and the fibres can be recovered from the graph. Counting the free choices of the construction then shows that for $q=3$ there are more than $7.7\cdot10^{21}$ pairwise non-isomorphic strongly regular graphs with parameters $(405,96,18,24)$.
 \end{abstract}
 
 \maketitle
@@ -62,6 +62,12 @@ and eigenvalues $k$, $\theta_1=q^2-q$ and $\theta_2=-q^2-q$, with multiplicities
 \begin{corollary}
 Strongly regular graphs with parameters $(405,96,18,24)$ and $(405,308,235,231)$ exist.
 \end{corollary}
+
+The construction has many free choices. For $q\ge3$, if the single lines lie in a regulus, the Delsarte cliques of the graph are exactly the $(q+2)q^3$ cosets of the subspaces $\ell^\perp$ inside the fibres (Corollary~\ref{cor:fibres}). So the graphs are not geometric, and every isomorphism between two of them maps fibres to fibres. Counting the choices then gives the following (Theorem~\ref{thm:count}).
+
+\begin{theorem}
+There are more than $7.7\cdot10^{21}$ pairwise non-isomorphic strongly regular graphs with parameters $(405,96,18,24)$.
+\end{theorem}
 
 \begin{table}[ht]
 \centering
@@ -242,6 +248,14 @@ This proves Theorem~\ref{thm:main}. \qed
 The proof uses only that $s_z$ spans the centre of the pencil and that the $q-1$ lines at the two ends of a pair are indexed by the same $q-1$ distinct elements of $\F_q$. Every other choice in Construction~\ref{con:graph} is free. In particular, the labellings $a\mapsto\ell_{z,a}$ at the two ends of a pair are independent. The single lines need not come from a regulus, and the pencils need not be planar.
 \end{remark}
 
+\begin{remark}[Offsets]\label{rem:offsets}
+Theorem~\ref{thm:main} also holds if the second condition in~\eqref{eq:cross} is replaced by
+\[
+t_{y,a}(v)=t_{x,a}(u)+\tau_a,
+\]
+with constants $\tau_a=\tau^{\{x,y\}}_a\in\F_q$ chosen freely for each pair and each label. We call this the construction \emph{with offsets}. In the proof only case~(2) changes: the inner sum becomes $q^2\psi\bigl(\theta(s_y(v)-a)+\eta(t_{y,a}(v)-\tau_a)\bigr)$, so $M\chi_\beta=q^2\psi(-\theta a-\eta\tau_a)\chi_{\theta s_y+\eta t_{y,a}}$. The coefficient still has modulus $q^2$, and the rest of the proof is unchanged. Translating one fibre, $(x,u)\mapsto(x,u+w)$, maps a graph with offsets to another graph with offsets. Consider a pair containing $x$. If $x$ is the lower end, the label $a$ becomes $a-s_x(w)$, with the same lines and forms, and its offset becomes $\tau_a-t_{x,a}(w)$. If $x$ is the upper end, both signs are $+$. So the graphs with offsets include all such translates of the graphs of Construction~\ref{con:graph}.
+\end{remark}
+
 \begin{remark}[Dimension]
 One can run the same argument with fibres $\F_q^{2d}$, with $m$ single subspaces of $V^*$ of vector dimension $d$, and with ``pencils'' of $d$-dimensional subspaces containing a common $(d-1)$-dimensional subspace, labelled by $\F_q^{d-1}$ minus a point. The nonconstant characters then have eigenvalues $q^d-m$ and $-q^d-m$. The fibre-constant functions have eigenvalue $m(q^d-1)-(q^{d-1}-1)q^d$, and this must equal one of the two. The first choice forces $m=q^{d-1}$, and counting points gives $(q^d-1)/(q^{d-1}-1)$ pencils, an integer only for $d=2$. The second forces $m=q^{d-1}-2$; a scan of the corresponding point count for $q<2000$ and $d\le11$ finds an integer only for $(q,d)=(2,2)$, which gives an $\srg(96,20,4,4)$ on six fibres $\F_2^4$ with no single lines and five one-line pencils from a spread. So $d=2$ is forced, and $m=q$ except for the case $(q,m)=(2,0)$.
 \end{remark}
@@ -250,16 +264,79 @@ One can run the same argument with fibres $\F_q^{2d}$, with $m$ single subspaces
 \section{Properties}\label{sec:props}
 
 \subsection*{Delsarte cliques and partial geometries}
-The Delsarte bound gives $\omega(\Gamma)\le1-k/\theta_2=q^2$~\cite{Delsarte1973}. The cosets of the subspaces $\ell^\perp$, $\ell\in\mathcal S$, inside each fibre are $q^2$-cliques, so they are Delsarte cliques. There are $(q+2)q^3$ of them. A partial geometry $\pg(q^2-1,q^2+q-1,q-1)$ with collinearity graph $\Gamma$ would need every edge to lie in a $q^2$-clique.
+The Delsarte bound gives $\omega(\Gamma)\le1-k/\theta_2=q^2$~\cite{Delsarte1973}. The cosets of the subspaces $\ell^\perp$, $\ell\in\mathcal S$, inside each fibre are $q^2$-cliques, so they are Delsarte cliques. There are $(q+2)q^3$ of them; we call them the \emph{blocks} of the fibres. A partial geometry $\pg(q^2-1,q^2+q-1,q-1)$ with collinearity graph $\Gamma$ would need every edge to lie in a $q^2$-clique. Let $\Delta$ be the graph on $V$ in which $u\sim u'$ if and only if $u\ne u'$ and $u-u'\in\ell^\perp$ for some $\ell\in\mathcal S$; each fibre of $\Gamma$ induces a copy of $\Delta$.
+
+\begin{lemma}\label{lem:netcliques}
+Suppose that the single lines lie in a regulus. Then every clique of $\Delta$ that is not contained in a block has at most $q$ vertices.
+\end{lemma}
+
+\begin{proof}
+Annihilation $U\mapsto U^\perp$ is a bijection from the lines of $\PG(V^*)$ to those of $\PG(V)$, and two lines meet if and only if their annihilators meet. So it maps reguli to reguli, and the subspaces $\ell^\perp$, $\ell\in\mathcal S$, are $q$ members of a regulus of $\PG(V)$. The stabilizer of a regulus is transitive on its members. So we may choose coordinates $V=\F_q^2\oplus\F_q^2$ in which these subspaces are $K_\xi=\{(a,\xi a):a\in\F_q^2\}$, $\xi\in\F_q$, and the remaining member of the regulus is $\{0\}\oplus\F_q^2$. Then $(a,b)\sim(a',b')$ in $\Delta$ if and only if $a\ne a'$ and $b-b'=\xi(a-a')$ for some $\xi\in\F_q$, which is then unique. Let $C=\{(a_i,b_i)\}$ be a clique, with $b_i-b_j=\xi_{ij}(a_i-a_j)$. The $a_i$ are distinct. If $a_i,a_j,a_k$ are not collinear in the affine plane $\F_q^2$, then summing $b_i-b_j$, $b_j-b_k$ and $b_k-b_i$ gives $(\xi_{ij}-\xi_{ki})(a_i-a_j)+(\xi_{jk}-\xi_{ki})(a_j-a_k)=0$, so $\xi_{ij}=\xi_{jk}=\xi_{ki}$. Suppose the $a_i$ do not all lie on one affine line. Two pairs with a common index have the same $\xi$: either the three points are not collinear, or a fourth point off their line is not collinear with either pair. Any two pairs are joined by a chain of pairs with common indices, so all $\xi_{ij}$ are equal to some $\xi$, and $C$ lies in the coset $(a_1,b_1)+K_\xi$, a block. Otherwise the $a_i$ are distinct points of one affine line, so $|C|\le q$.
+\end{proof}
+
+\begin{lemma}\label{lem:crosscliques}
+Let $q\ge3$ and suppose that the single lines lie in a regulus. Let $\Gamma$ be a graph of Construction~\ref{con:graph}, with or without offsets. Every clique of $\Gamma$ that meets two or more fibres has at most $q^2-2$ vertices.
+\end{lemma}
+
+\begin{proof}
+Fix two fibres $x\ne y$. For a label $a$, the neighbours of $(x,u)$ in fibre $y$ through $a$ are the $v$ with $s_y(v)=s_x(u)\pm a$ and $t_{y,a}(v)=t_{x,a}(u)\pm\tau_a$, with the sign $+$ if $x<y$ and $-$ if $y<x$ (and $\tau_a=0$ without offsets). We use two facts about the partition. A line of a pencil and a single line are disjoint, so their sum is $V^*$ and their annihilators meet only in $0$. Two lines of a pencil span a three-dimensional subspace of $V^*$.
+
+(i) Let $(x,u_1)\sim(x,u_2)$, so $0\ne u_1-u_2\in\ell^\perp$ for some $\ell\in\mathcal S$, and let $(y,v)$ be a common neighbour, through the labels $a$ and $b$. If $a=b$, then $s_x$ and $t_{x,a}$ take the same values at $u_1$ and $u_2$, so $u_1-u_2\in\ell_{x,a}^\perp\cap\ell^\perp=0$, a contradiction. So $a\ne b$, and comparing the two values of $s_y(v)$ gives $b-a=\pm s_x(u_1-u_2)$. Hence $b$ is determined by $a$, and both lie in the label set $L_{xy}$, of size $q-1$, so there are at most $q-2$ possible pairs $(a,b)$. For each of them, $s_y(v)$, $t_{y,a}(v)$ and $t_{y,b}(v)$ are prescribed. These three forms span $\langle\ell_{y,a},\ell_{y,b}\rangle$, so $v$ lies in a coset of the one-dimensional space $W=\langle\ell_{y,a},\ell_{y,b}\rangle^\perp$. As $W\le\ell_{y,a}^\perp$, $W$ meets every $\ell'^\perp$, $\ell'\in\mathcal S$, only in $0$, so no two vertices of the coset are adjacent. So a clique containing $(x,u_1)$ and $(x,u_2)$ has at most $q-2$ vertices in fibre $y$.
+
+(ii) The neighbours of $(y,v)$ in fibre $x$ form $q-1$ cosets of the subspaces $\ell_{x,a}^\perp$. Each of them meets a coset of $\ell^\perp$, $\ell\in\mathcal S$, in exactly one vector. So $(y,v)$ has at most $q-1$ neighbours on each block of fibre $x$.
+
+Now let $C$ be a clique that meets at least two fibres, and let $C_z$ be its part in fibre $z$. If every $C_z$ has at most one vertex, then $|C|\le q+2\le q^2-2$. Otherwise choose $x$ with $|C_x|\ge2$. By (i), $|C_y|\le q-2$ for every $y\ne x$. Let $(y,v)\in C$ with $y\ne x$. Every vertex of $C_x$ is a neighbour of $(y,v)$. If $C_x$ lies in a block, then $|C_x|\le q-1$ by (ii). Otherwise $|C_x|\le q$ by Lemma~\ref{lem:netcliques}. So $|C|\le q+(q+1)(q-2)=q^2-2$.
+\end{proof}
+
+\begin{corollary}\label{cor:fibres}
+Let $q\ge3$ and suppose that the single lines lie in a regulus. Let $\Gamma$ be a graph of Construction~\ref{con:graph}, with or without offsets.
+\begin{enumerate}
+\item The $q^2$-cliques of $\Gamma$ are exactly the $(q+2)q^3$ blocks of the fibres. No edge between two fibres lies in a $q^2$-clique, so $\Gamma$ is not geometric.
+\item The fibres are the connected components of the graph formed by the edges that lie in $q^2$-cliques.
+\item Let $\Gamma'$ be another such graph, with the same single lines. Every isomorphism $\Gamma\to\Gamma'$ has the form $(x,u)\mapsto(\sigma(x),g_x(u))$ with $\sigma$ a permutation of $\Omega$ and $g_x\in\Aut\Delta$ for every $x$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By Lemma~\ref{lem:crosscliques}, a $q^2$-clique lies in one fibre. By Lemma~\ref{lem:netcliques} it lies in a block, since $q^2>q$, and it is that block. This gives (1). The blocks of a fibre cover all edges of $\Delta$, and $\Delta$ is connected because $\ell_1^\perp+\ell_2^\perp=V$ for two single lines; this gives (2). An isomorphism maps $q^2$-cliques to $q^2$-cliques, so by (2) it maps fibres to fibres, and it maps the copy of $\Delta$ on fibre $x$ isomorphically to the copy of $\Delta$ on its image. This gives (3).
+\end{proof}
+
+For $q=3$ there are three single lines, and for every $q$ any three pairwise skew lines lie in a unique regulus, so Corollary~\ref{cor:fibres} applies to every graph of Construction~\ref{con:graph}. It also applies to the quadric partition for every $q\ge3$. The computations below agree with it.
 
 \begin{proposition}\label{prop:cliques}
-We computed the largest clique through every edge between different fibres in three graphs for $q=3$ (the graph first found by search, the graph from the explicit partition with the fixed choices of the original script, and the graph from the quadric partition with canonical choices) and in one graph for $q=4$ (quadric partition, canonical choices). None lies in a $q^2$-clique; the largest clique through such an edge has $5$ vertices for $q=3$ and $9$ for $q=4$. For one graph with $q=5$, a random sample of $20000$ cross edges gives the same conclusion, with largest clique $8$. For $q=2$, cross edges do lie in $4$-cliques.
+We computed the largest clique through every edge between different fibres in three graphs for $q=3$ (the graph first found by search, the graph from the explicit partition with the fixed choices of the original script, and the graph from the quadric partition with canonical choices) and in one graph for $q=4$ (quadric partition, canonical choices). The largest clique through such an edge has $5$ vertices for $q=3$ and $9$ for $q=4$. For one graph with $q=5$, a random sample of $20000$ cross edges gives largest clique $8$. The same holds for five random graphs with offsets for $q=3$, each of which has exactly $135$ cliques of size $9$. For $q=2$, cross edges do lie in $4$-cliques.
 \end{proposition}
 
-So these graphs are not geometric. In the graphs checked for $q\in\{3,4\}$ every Delsarte clique lies inside a fibre.
+The bound of Lemma~\ref{lem:crosscliques} is $q^2-2$, that is, $7$, $14$ and $23$ for $q=3,4,5$. For $q=2$ the lemma fails: a clique with one vertex in each fibre can have $q+2=q^2$ vertices.
 
 \subsection*{Many non-isomorphic graphs}
-For $q=3$, the partition is unique (Proposition~\ref{prop:unique3}), but the choices in Construction~\ref{con:graph} are numerous. We drew all choices at random and computed canonical forms with bliss. The $1000$ random members we generated are pairwise non-isomorphic. Of these, $991$ have trivial automorphism group and $9$ have $|\Aut\Gamma|=3$. The graph first found by search and the graph from the explicit partition with the fixed choices of the original script both have $|\Aut\Gamma|=3$; their four-clique counts, $72{,}738$ and $71{,}685$, show that they are not isomorphic. The graph from the quadric partition with the canonical choices of our code has trivial automorphism group. A proof of a lower bound on the number of isomorphism classes, growing with $q$, would need the automorphisms of the fibre nets, and we leave it open.
+We fix the explicit partition of $\PG(3,3)$. Applying $g\in\mathrm{GL}(V)$ to every fibre turns a graph on a partition into a graph on its image (the forms $s_z$, $t_{z,a}$ become $s_z\circ g^{-1}$, $t_{z,a}\circ g^{-1}$). So, by Proposition~\ref{prop:unique3}, every graph with $q=3$ is isomorphic to one on this partition. The lower bound below does not depend on this.
+
+\begin{proposition}\label{prop:paircount}
+Let $q=3$, and fix two fibres $x<y$ and pencils $\mathcal P=p_x(y)$ and $\mathcal P'=p_y(x)$. The choices in Construction~\ref{con:graph} for the pair $\{x,y\}$ give exactly $4320$ distinct bipartite graphs between the two fibres, and exactly $7776$ with offsets. This holds for each of the $16$ choices of $(\mathcal P,\mathcal P')$, and no bipartite graph arises from two different choices of $(\mathcal P,\mathcal P')$.
+\end{proposition}
+
+\begin{proof}
+By exhaustive enumeration of the $3\cdot144^2=62208$ choices for one pair ($c_{xy}$; at each end, $s_z$, the labelling and the forms $t_{z,a}$), and of these together with the $9$ choices of offsets. See Section~\ref{sec:computations}.
+\end{proof}
+
+\begin{theorem}\label{thm:count}
+For $q=3$, the graphs of Construction~\ref{con:graph} with offsets fall into at least $2^{37}3^{24}/5>7.7\cdot10^{21}$ isomorphism classes. The graphs of Construction~\ref{con:graph} itself fall into at least $2^{37}3^{4}5^{9}>2.17\cdot10^{19}$ isomorphism classes.
+\end{theorem}
+
+\begin{proof}
+Let $\Omega=\{1,\dots,5\}$, and on every pair take the natural order $x<y$; this restricts to a subfamily, which suffices for a lower bound. A graph determines the bipartite graph on each pair of fibres, and by Proposition~\ref{prop:paircount} each of these determines the two pencils involved, and so the bijections $p_x$. Hence different choices of the bijections $p_x$ and of the ten bipartite graphs give different graphs, and there are $(4!)^5\cdot7776^{10}$ graphs with offsets and $(4!)^5\cdot4320^{10}$ without, as labelled graphs on $\Omega\times V$. In the coordinates of the proof of Lemma~\ref{lem:netcliques}, the maps $(a,b)\mapsto(ha,hb)$, $h\in\mathrm{GL}(2,3)$, fix every $K_\xi$, and the maps $(a,b)\mapsto(a,\alpha b+\beta a)$, $\alpha\ne0$, send $K_\xi$ to $K_{\alpha\xi+\beta}$ and induce all of $\mathrm{AGL}(1,3)\cong S_3$ on the three subspaces. With the translations, this gives $3^4\cdot48\cdot6=23328$ affine automorphisms of $\Delta$. By bliss, $|\Aut\Delta|=23328$, so $\Aut\Delta$ is this affine group. By Corollary~\ref{cor:fibres}(3), every isomorphism between two of these graphs lies in a set of $5!\cdot23328^5$ permutations of $\Omega\times V$. So an isomorphism class contains at most $5!\cdot23328^5$ of the labelled graphs. Dividing gives
+\[
+\frac{(4!)^5\cdot7776^{10}}{5!\cdot23328^5}=\frac{2^{37}3^{24}}{5}\approx7.76\cdot10^{21},\qquad
+\frac{(4!)^5\cdot4320^{10}}{5!\cdot23328^5}=2^{37}3^{4}5^{9}\approx2.17\cdot10^{19}.\qedhere
+\]
+\end{proof}
+
+We have not computed the exact number of classes. In a sample of $1000$ random graphs of Construction~\ref{con:graph} for $q=3$, all are pairwise non-isomorphic, $991$ have trivial automorphism group and $9$ have $|\Aut\Gamma|=3$. The graph first found by search and the graph from the explicit partition with the fixed choices of the original script both have $|\Aut\Gamma|=3$; their four-clique counts, $72{,}738$ and $71{,}685$, show that they are not isomorphic. The graph from the quadric partition with the canonical choices of our code has trivial automorphism group.
+
+\begin{remark}[$q=2$]\label{rem:q2}
+For $q=2$, step (i) of the proof of Lemma~\ref{lem:crosscliques} shows that a clique meeting two fibres has at most one vertex in each fibre. Such a clique can have $q+2=q^2=4$ vertices, so Corollary~\ref{cor:fibres} fails. There are $3!^4\cdot8^6$ labelled graphs with offsets. A translation of one fibre maps graphs with offsets to graphs with offsets (Remark~\ref{rem:offsets}), which reduces the enumeration to $5{,}308{,}416$ representatives. Their canonical forms (bliss) give exactly six isomorphism classes of $\srg(64,18,2,6)$, out of the $167$ known~\cite{HaemersSpence2001}. One of them is the collinearity graph of a $\GQ(3,5)$, with $|\Aut\Gamma|=138240$. The others have automorphism groups of orders $3072$, $3072$, $1536$, $256$ and $256$. In two of these five, some $4$-cliques meet all four fibres. Samples of $3000$ random graphs, with and without offsets, meet all six classes. So the graphs of Construction~\ref{con:graph} for $q=2$ also form exactly six classes.
+\end{remark}
 
 %=====================================================================
 \section{Comparison with known constructions}\label{sec:known}
@@ -282,7 +359,7 @@ Classify line--pencil partitions of $\PG(3,q)$ for $q\ge4$. Do partitions exist 
 \end{question}
 
 \begin{question}
-Prove that for $q\ge3$ no edge between fibres lies in a Delsarte clique, so that the fibres are always recoverable from the graph. Use this to bound the number of isomorphism classes from below.
+Lemma~\ref{lem:crosscliques} uses the regulus only through Lemma~\ref{lem:netcliques}. Does Lemma~\ref{lem:netcliques} hold for $q$ pairwise skew single lines that do not lie in a regulus? What is the exact number of isomorphism classes for $q=3$, and how does the number grow with $q$?
 \end{question}
 
 \begin{question}
@@ -311,6 +388,14 @@ The checks below use code written independently of the original search code.
   \item $q=9$ ($72171$ vertices; $\F_9=\F_3[i]$).
   \end{itemize}
 \item \textbf{Partitions:} the quadric partition was checked for $q\in\{2,3,4,5,7,8,9\}$, and the explicit odd-$q$ partition for $q\in\{3,5,7,9,27\}$.
+\item \textbf{Offsets} (Remark~\ref{rem:offsets}): random graphs with offsets were checked on all pairs: $20$ for $q=2$, $20$ for $q=3$, $2$ for $q=4$ and $1$ for $q=5$.
+\item \textbf{Counting} (\texttt{code/count405.py}):
+  \begin{itemize}
+  \item Proposition~\ref{prop:paircount}: all choices for one pair, for each of the $16$ pairs of pencils, by exhaustive enumeration;
+  \item Lemmas~\ref{lem:netcliques} and~\ref{lem:crosscliques}: largest clique of $\Delta$ not in a block ($q=3$ and $q=5$, all cliques through $0$). For every one of the $16\cdot7776$ bipartite graphs with offsets for $q=3$, and on both sides, we checked the conclusions of steps (i) and (ii) of the proof. The common neighbours of an internal edge in the other fibre span no edge, and a vertex has at most $2$ neighbours on each block of the other fibre;
+  \item $|\Aut\Delta|=23328$ (bliss). The linear maps permuting the three subspaces $\ell^\perp$ were counted directly: there are $288$.
+  \item Remark~\ref{rem:q2}: \texttt{code/classes\_q2.py}.
+  \end{itemize}
 \end{itemize}
 
 \subsection*{Use of AI}
