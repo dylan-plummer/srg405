@@ -1,6 +1,6 @@
-"""Delsarte (q^2-)cliques: check that no cross-fibre edge lies in a q^2-clique, so the only q^2-cliques are the
-q^3 internal cosets per fibre (the graph is not geometric; fibres are recoverable from the graph).
-For every cross edge xy (or a random sample of NSAMPLE), compute the clique number of the common neighbourhood;
+"""Delsarte (q^2-)cliques: check that no cross-fiber edge lies in a q^2-clique, so the only q^2-cliques are the
+q^3 internal cosets per fiber (the graph is not geometric; fibers are recoverable from the graph).
+For every cross edge xy (or a random sample of NSAMPLE), compute the clique number of the common neighborhood;
 xy lies in a q^2-clique iff that clique number is >= q^2 - 2.
 python delsarte_cliques.py q [SEED|canon] [NSAMPLE] [--quadric]  |  python delsarte_cliques.py g6 FILE q"""
 import sys, random

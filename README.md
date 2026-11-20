@@ -24,20 +24,20 @@ pg(q^2-1, q^2+q-1, q-1).
   Wallis, Fon-Der-Flaass, Muzychuk, the known partial geometries, the GQ(q−1,q+1) graphs, Cayley graphs on F_q^n,
   and polar graphs. The parameters have λ − μ = −2q, and for odd q, v is odd and not a prime power. Section 6 of the
   paper gives the details.
-- **Not geometric; fibres recoverable (proved).** For q ≥ 3, when the single lines lie in a regulus (always for
-  q = 3, and for the quadric partition for every q), every clique that meets two fibres has at most q² − 2 vertices
-  (Lemma 5.2). So the Delsarte q²-cliques are exactly the lines inside the fibres, no graph of the construction is
-  geometric, and every isomorphism between two of them maps fibres to fibres. The existence of pg(8,11,2) is still open.
+- **Not geometric; fibers recoverable (proved).** For q ≥ 3, when the single lines lie in a regulus (always for
+  q = 3, and for the quadric partition for every q), every clique that meets two fibers has at most q² − 2 vertices
+  (Lemma 5.2). So the Delsarte q²-cliques are exactly the lines inside the fibers, no graph of the construction is
+  geometric, and every isomorphism between two of them maps fibers to fibers. The existence of pg(8,11,2) is still open.
 - **More than 7.7·10²¹ non-isomorphic srg(405,96,18,24)** (Theorem 5.6). The construction also works with a free
   constant τ_a added to each equation t_{y,a}(v) = t_{x,a}(u) (Remark 4.3, "offsets"). For q = 3, one pair of
-  fibres can be joined in exactly 4320 ways (7776 with offsets) for each pair of pencils. Dividing the number of
-  labelled graphs by 5!·|Aut Δ|⁵, with |Aut Δ| = 23328, gives at least 2³⁷3²⁴/5 ≈ 7.76·10²¹ isomorphism classes
+  fibers can be joined in exactly 4320 ways (7776 with offsets) for each pair of pencils. Dividing the number of
+  labeled graphs by 5!·|Aut Δ|⁵, with |Aut Δ| = 23328, gives at least 2³⁷3²⁴/5 ≈ 7.76·10²¹ isomorphism classes
   (≈ 2.17·10¹⁹ without offsets). In a sample, 1000 random members are pairwise non-isomorphic, and 991 of them
   have trivial automorphism group (`checks/logs/prolific405.jsonl`).
-- **q = 2: exactly six graphs.** For q = 2 the fibres are not recoverable (4-cliques can meet all four fibres).
+- **q = 2: exactly six graphs.** For q = 2 the fibers are not recoverable (4-cliques can meet all four fibers).
   An exhaustive enumeration with offsets finds exactly six isomorphism classes of srg(64,18,2,6), including the
   GQ(3,5) collinearity graph (Remark 5.7).
-- **Unique input for q = 3.** The required partition of PG(3,3) is unique up to PGL(4,3), with stabiliser of order 144.
+- **Unique input for q = 3.** The required partition of PG(3,3) is unique up to PGL(4,3), with stabilizer of order 144.
 
 ## Construction
 
@@ -48,19 +48,19 @@ pg(q^2-1, q^2+q-1, q-1).
    Such a partition exists for every q. Take a hyperbolic quadric with reguli R, R', and fix m ∈ R'.
    - The single lines are R' \ {m}.
    - For each ℓ ∈ R, the pencil consists of the lines through ℓ∩m in the plane ⟨ℓ, m⟩, other than ℓ and m.
-2. **Vertices.** Take q+2 fibres, each a copy of V = F_q^4. Points of PG(3,q) are 1-spaces of linear forms on V.
-3. **Edges inside a fibre.** u ~ u' when u − u' is annihilated by one of the single lines. Each fibre is then a net
+2. **Vertices.** Take q+2 fibers, each a copy of V = F_q^4. Points of PG(3,q) are 1-spaces of linear forms on V.
+3. **Edges inside a fiber.** u ~ u' when u − u' is annihilated by one of the single lines. Each fiber is then a net
    graph LS_q(q²).
-4. **Edges between fibres.** Each fibre assigns its q+1 other fibres bijectively to the q+1 pencils. Fibres x < y
+4. **Edges between fibers.** Each fiber assigns its q+1 other fibers bijectively to the q+1 pencils. Fibers x < y
    are joined using the pencils they assign to each other:
-   - s_x and s_y are forms spanning the two pencil centres;
-   - the lines of each pencil are labelled by a ∈ F_q \ {c};
+   - s_x and s_y are forms spanning the two pencil centers;
+   - the lines of each pencil are labeled by a ∈ F_q \ {c};
    - t_{x,a} is a form on line a, independent of s_x (likewise t_{y,a}).
 
    Then u ∈ x is adjacent to v ∈ y iff s_y(v) − s_x(u) = a and t_{y,a}(v) = t_{x,a}(u) for some label a.
-5. **Proof.** In the character basis, each nontrivial character of a fibre is either
+5. **Proof.** In the character basis, each nontrivial character of a fiber is either
    - an eigenvector with eigenvalue q² − q (single lines), or
-   - coupled to exactly one character of exactly one other fibre, by a Hermitian 2×2 block with diagonal −q and
+   - coupled to exactly one character of exactly one other fiber, by a Hermitian 2×2 block with diagonal −q and
      off-diagonal entries of modulus q².
 
    The free choices (pencil assignment, labels, scalars, forms) never matter.
@@ -74,7 +74,7 @@ pg(q^2-1, q^2+q-1, q-1).
 | `code/verify_srg.py` | independent numpy verifier (A² identity on all pairs); reads multi-graph graph6 files |
 | `code/check_large.py` | q = 5, 7 (all pairs) and q = 8, 9 (complete rows of A² at sampled vertices) |
 | `code/partitions_pg33.py` | enumeration and classification of line–pencil partitions of PG(3,3) |
-| `code/delsarte_cliques.py` | largest clique through a cross-fibre edge |
+| `code/delsarte_cliques.py` | largest clique through a cross-fiber edge |
 | `code/invariants405.py`, `code/prolific405.py` | automorphism groups (bliss), 4-cliques, canonical forms, isomorphism-class count |
 | `code/count405.py` | checks behind the isomorphism count (Section 5): pair counts, the steps of Lemma 5.2 on every pair, Lemma 5.1, Aut Δ, offsets, the bounds |
 | `code/classes_q2.py` | all isomorphism classes of the graphs with offsets for q = 2 (Remark 5.7) |

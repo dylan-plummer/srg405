@@ -1,4 +1,4 @@
-"""Try a five-fibre lift of order 405 using projective line pairs."""
+"""Try a five-fiber lift of order 405 using projective line pairs."""
 
 import argparse
 from itertools import combinations, product
@@ -105,7 +105,7 @@ def build(result):
         adjacency[si, si] = within
         for j in range(i + 1, 5):
             sj = slice(81 * j, 81 * (j + 1))
-            # At each end use the cross indexed by the other fibre's position.
+            # At each end use the cross indexed by the other fiber's position.
             i_port = j - 1
             j_port = i
             # The dual transport maps the chosen basis at the j end to that

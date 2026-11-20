@@ -1,6 +1,6 @@
 """Large-q checks.  python check_large.py q full|sample [NSAMPLE] [SEED]
-full: all pairs (dense float32 A @ A in row blocks).  sample: NSAMPLE random vertices (at least one per fibre),
-each full row of A^2 computed from neighbour lists, compared with the SRG identity against all v vertices.
+full: all pairs (dense float32 A @ A in row blocks).  sample: NSAMPLE random vertices (at least one per fiber),
+each full row of A^2 computed from neighbor lists, compared with the SRG identity against all v vertices.
 SEED (optional) randomizes all free choices of the construction."""
 import sys, time, random
 import numpy as np

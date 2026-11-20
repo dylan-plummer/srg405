@@ -109,7 +109,7 @@
 \node[right=3pt, font=\footnotesize] at (6.200,5.250) {$s_y$};
 \draw[black!75, thick] (1.061,3.007) .. controls (1.061,1.507) and (7.339,1.507) .. (7.339,3.007);
 \node[badge] at (4.200,1.882) {1};
-\node[choice, anchor=north] at (4.200,1.582) {labellings $a\mapsto\ell_{x,a}$, $a\mapsto\ell_{y,a}$: $2!$ each};
+\node[choice, anchor=north] at (4.200,1.582) {labelings $a\mapsto\ell_{x,a}$, $a\mapsto\ell_{y,a}$: $2!$ each};
 \draw[black!75, thick] (3.339,3.007) .. controls (3.339,2.157) and (5.061,2.157) .. (5.061,3.007);
 \node[badge] at (4.200,2.369) {2};
 \node[choice, anchor=east] (cs) at (1.450,5.300) {$s_x$: $2$};

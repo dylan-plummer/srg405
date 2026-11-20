@@ -580,11 +580,11 @@
 \node[circle, fill=black, text=white, inner sep=0.6pt, minimum size=0.36cm, font=\scriptsize\bfseries] at (-0.640,4.109) {1};
 \node[circle, fill=black, text=white, inner sep=0.6pt, minimum size=0.36cm, font=\scriptsize\bfseries] at (-2.673,0.615) {3};
 \begin{scope}[every node/.style={font=\footnotesize}, lp/.style={-{Stealth[length=1.3mm]}, thin, looseness=7}, ar/.style={-{Stealth[length=1.6mm]}, thin}, ch/.style={draw, minimum size=0.55cm, inner sep=0pt}, txt/.style={anchor=north west, align=left, text width=4.7cm, inner sep=0pt}]
-\node[anchor=north west, align=left, text width=8.4cm, inner sep=0pt] at (4.700,4.300) {\textbf{Rings:} one tick per character $\chi_\beta=\psi\circ\beta$, $\beta\neq0$, of a fibre $\F_3^4$. Grey: $\langle\beta\rangle$ on a single line ($24$). Coloured: $\langle\beta\rangle$ on the pencil $p_x(y)$ ($14$), facing fibre $y$.\\[3pt]\textbf{Ribbons:} the block of $A$ from fibre $x$ to fibre $y$ kills every $\chi_\beta$ off $p_x(y)$ and sends $\chi_\beta\mapsto q^2\omega_\beta\,\chi_{\varphi_{xy}(\beta)}$ on it, $|\omega_\beta|=1$. One strand per $\beta$.};
+\node[anchor=north west, align=left, text width=8.4cm, inner sep=0pt] at (4.700,4.300) {\textbf{Rings:} one tick per character $\chi_\beta=\psi\circ\beta$, $\beta\neq0$, of a fiber $\F_3^4$. Gray: $\langle\beta\rangle$ on a single line ($24$). Colored: $\langle\beta\rangle$ on the pencil $p_x(y)$ ($14$), facing fiber $y$.\\[3pt]\textbf{Ribbons:} the block of $A$ from fiber $x$ to fiber $y$ kills every $\chi_\beta$ off $p_x(y)$ and sends $\chi_\beta\mapsto q^2\omega_\beta\,\chi_{\varphi_{xy}(\beta)}$ on it, $|\omega_\beta|=1$. One strand per $\beta$.};
 \node[anchor=west, font=\footnotesize\itshape, gray] at (10.050,1.550) {eigenvalue, mult.};
 \draw[gray!50] (9.900,1.750) -- (9.900,-5.800);
 \node[circle, fill=black, text=white, inner sep=0.6pt, minimum size=0.36cm, font=\scriptsize\bfseries] at (4.850,1.070) {1};
-\node[txt] at (5.150,1.200) {$e_x\otimes\chi_\beta$, $\beta$ grey: all cross blocks kill it.};
+\node[txt] at (5.150,1.200) {$e_x\otimes\chi_\beta$, $\beta$ gray: all cross blocks kill it.};
 \node[ch, fill=gray!40] (g1) at (6.100,0.100) {$\chi_\beta$};
 \draw[lp] (g1) to[out=150, in=210] node[left] {$q^2-q$} (g1);
 \draw[ar, gray!70] (g1) -- (7.200,0.100) node[right, black] {$0$ to every $y\neq x$};
@@ -601,7 +601,7 @@
 \draw[ar] (g3) to[bend left=30] node[below] {$q^2\overline\omega$} (g2);
 \node[anchor=west, align=left] at (10.050,-2.400) {$q^2-q=6$\quad $140$\\ $-q^2-q=-12$\quad $140$};
 \node[circle, fill=black, text=white, inner sep=0.6pt, minimum size=0.36cm, font=\scriptsize\bfseries] at (4.850,-3.630) {3};
-\node[txt] at (5.150,-3.500) {Fibre-constant functions $e_x\otimes\chi_0$ (one per centre dot).};
+\node[txt] at (5.150,-3.500) {Fiber-constant functions $e_x\otimes\chi_0$ (one per center dot).};
 \draw[gray] (6.700,-4.320) -- (6.243,-4.652);
 \draw[gray] (6.700,-4.320) -- (6.418,-5.188);
 \draw[gray] (6.700,-4.320) -- (6.982,-5.188);

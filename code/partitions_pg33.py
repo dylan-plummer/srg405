@@ -1,5 +1,5 @@
 """Enumerate all partitions of PG(3,3) into 3 lines and 4 pencils (2 lines through a common point),
-and classify them up to PGL(4,3) with bliss canonical forms of a coloured incidence graph.
+and classify them up to PGL(4,3) with bliss canonical forms of a colored incidence graph.
 python partitions_pg33.py [--certificate five_fibres405.json]"""
 import sys, itertools, json, hashlib, collections
 import igraph as ig
@@ -9,7 +9,7 @@ F = GF(3); q = 3
 pts = all_points(F); pid = {p: i for i, p in enumerate(pts)}
 lines = sorted({frozenset(pid[x] for x in F.span_points(a, b)) for a in pts for b in pts if a != b}, key=sorted)
 assert len(lines) == 130
-pencils = []   # (centre, l1, l2)
+pencils = []   # (center, l1, l2)
 for i, j in itertools.combinations(range(len(lines)), 2):
     I = lines[i] & lines[j]
     if len(I) == 1:
@@ -38,7 +38,7 @@ st = sv.Solve(md, CB()); assert sv.StatusName(st) == 'OPTIMAL'
 print('partitions of PG(3,3) into 3 lines + 4 pencils with the 3 lines fixed:', len(sols), flush=True)
 
 def canon(sol):
-    # vertices: 40 points (colour 0), 130 lines (colour 1 if single, 2 if pencil line, 3 otherwise), 4 pencil nodes (colour 4)
+    # vertices: 40 points (color 0), 130 lines (color 1 if single, 2 if pencil line, 3 otherwise), 4 pencil nodes (color 4)
     single, pen = sol
     plines = {}
     for k in pen:
@@ -48,7 +48,7 @@ def canon(sol):
     for t, k in enumerate(pen):
         c, i, j = pencils[k]; E += [(170 + t, 40 + i), (170 + t, 40 + j)]
     G = ig.Graph(n=174, edges=E); G.vs['c'] = col
-    H = G.permute_vertices(G.canonical_permutation(color=col))      # colours travel with the vertices
+    H = G.permute_vertices(G.canonical_permutation(color=col))      # colors travel with the vertices
     return hashlib.sha1((str(sorted(map(tuple, map(sorted, H.get_edgelist())))) + str(H.vs['c'])).encode()).hexdigest()[:16], G.count_automorphisms(color=col)
 
 classes = collections.defaultdict(list)

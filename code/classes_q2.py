@@ -2,11 +2,11 @@
 
 python classes_q2.py WORKERS        (run in the directory holding pairs_q2.npz from `count405.py pairs`)
 
-The labelled graphs: an assignment (3!^4) and, for each of the 6 pairs, one of the 8 bipartite graphs of its pencil pair.
-A translation u -> u + w of one fibre y maps graphs with offsets to graphs with offsets, and acts on the pair (0, y)
+The labeled graphs: an assignment (3!^4) and, for each of the 6 pairs, one of the 8 bipartite graphs of its pencil pair.
+A translation u -> u + w of one fiber y maps graphs with offsets to graphs with offsets, and acts on the pair (0, y)
 through the columns only; so it suffices to take, for the three pairs (0, y), one bipartite graph per orbit of
 translations of the columns, and all 8 for the other three pairs. Canonical forms: bliss through igraph
-(permute_vertices(canonical_permutation)), self-tested under random relabelling.
+(permute_vertices(canonical_permutation)), self-tested under random relabeling.
 Cross-check: 3000 random members from fibre_srg.Construction(offsets=True) (independent generator) must fall into the
 classes found, and 3000 members of Construction 3.1 itself are located among them.
 """
@@ -25,7 +25,7 @@ EDGES = {k: [np.argwhere(b) for b in v] for k, v in BAR.items()}
 C0 = Construction(q, None, partition='quadric')
 INT = np.concatenate([np.argwhere(np.triu(dense(C0.adjacency_lists(), m * n)[:n, :n])) + x * n for x in range(m)])
 PAIRS = list(itertools.combinations(range(m), 2))
-ASSIGN = list(itertools.product(itertools.permutations(range(q + 1)), repeat=m))   # fibre x: pencil of each other fibre
+ASSIGN = list(itertools.product(itertools.permutations(range(q + 1)), repeat=m))   # fiber x: pencil of each other fiber
 
 
 def col_reps(mats):

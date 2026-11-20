@@ -9,7 +9,7 @@ def canon(A):
     G = ig.Graph.Adjacency(A.astype(int).tolist(), mode='undirected')
     H = G.permute_vertices(G.canonical_permutation(sh='fl'))
     return hashlib.sha1(np.array(H.get_adjacency().data, dtype=np.uint8).tobytes()).hexdigest()[:20], G.count_automorphisms(sh='fl')
-# self-test: hash invariant under a random relabelling
+# self-test: hash invariant under a random relabeling
 A = dense(Construction(3, random.Random(0)).adjacency_lists(), 405); p = np.random.default_rng(1).permutation(405)
 assert canon(A)[0] == canon(A[np.ix_(p, p)])[0]
 seen = {}

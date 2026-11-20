@@ -4,13 +4,13 @@ Written independently of the original search code, from the mathematical descrip
 
 Input: a partition of the points of PG(3,q) (= one-dimensional spaces of linear forms on V = F_q^4) into
   * q lines  (the "single lines"), and
-  * q+1 pencils, each consisting of q-1 lines through a common point (the pencil centre).
-Graph: q+2 fibres, each a copy of V.
-  * inside a fibre, u ~ u' iff u - u' is annihilated by one of the single lines;
-  * fibre i assigns its q+1 other fibres bijectively to the q+1 pencils;
-  * for i < j with assigned pencils P (at i) and P' (at j): centre forms s_i, s_j; the q-1 lines of each pencil are
-    labelled by L = F_q minus {c0}; t_{i,a} is a form on line a of P independent of s_i (same at j).
-    u in fibre i ~ v in fibre j iff  s_j(v) - s_i(u) = a  and  t_{j,a}(v) = t_{i,a}(u)  for some a in L.
+  * q+1 pencils, each consisting of q-1 lines through a common point (the pencil center).
+Graph: q+2 fibers, each a copy of V.
+  * inside a fiber, u ~ u' iff u - u' is annihilated by one of the single lines;
+  * fiber i assigns its q+1 other fibers bijectively to the q+1 pencils;
+  * for i < j with assigned pencils P (at i) and P' (at j): center forms s_i, s_j; the q-1 lines of each pencil are
+    labeled by L = F_q minus {c0}; t_{i,a} is a form on line a of P independent of s_i (same at j).
+    u in fiber i ~ v in fiber j iff  s_j(v) - s_i(u) = a  and  t_{j,a}(v) = t_{i,a}(u)  for some a in L.
 Claim: srg((q+2)q^4, (q^2-1)(q^2+q), q(q^2-3), q(q^2-1)) for every choice of assignment, labels, c0 and forms,
 and also with offsets (offsets=True): t_{j,a}(v) = t_{i,a}(u) + tau_a with arbitrary tau_a in F_q.
 
@@ -76,8 +76,8 @@ class GF:
 
 def standard_partition(F):
     """The explicit partition for odd q (README of the construction):
-    single lines L_t = <(1,0,t,-t^2/2), (0,1,-1,t)>;  pencil P_c with centre (0,1,1,-c) and lines through (1,0,c,b),
-    b != -c^2/2;  pencil P_inf with centre (0,0,0,1) and lines through (0,1,a,0), a != +-1, and (0,0,1,0)."""
+    single lines L_t = <(1,0,t,-t^2/2), (0,1,-1,t)>;  pencil P_c with center (0,1,1,-c) and lines through (1,0,c,b),
+    b != -c^2/2;  pencil P_inf with center (0,0,0,1) and lines through (0,1,a,0), a != +-1, and (0,0,1,0)."""
     q = F.q
     assert F.p != 2
     half = int(F.inv[2 % F.p])                         # 2 is the element 2 of the prime field
@@ -106,7 +106,7 @@ def check_partition(F, singles, pencils):
         pts = set()
         for arm in arms:
             line = F.span_points(centre, arm)
-            assert not (pts & line) - {F.normalize(centre)}, 'pencil lines must meet only at the centre'
+            assert not (pts & line) - {F.normalize(centre)}, 'pencil lines must meet only at the center'
             pts |= line
         seen += list(pts)
     assert len(seen) == len(set(seen)) == (q + 1) * (q * q + 1), 'not a partition of PG(3,q)'
@@ -118,7 +118,7 @@ def parameters(q):
 
 
 class Construction:
-    """Builds neighbour lists.  rng=None gives the canonical choices; otherwise all free choices are random."""
+    """Builds neighbor lists.  rng=None gives the canonical choices; otherwise all free choices are random."""
 
     def __init__(self, q, rng=None, partition=None, offsets=False):
         if partition == "quadric":
@@ -141,7 +141,7 @@ class Construction:
         m = q + 2
         nz = list(range(1, q))
         if rng is None:
-            assign = [[j for j in range(m) if j != i] for i in range(m)]      # assign[i][k] = fibre using pencil k
+            assign = [[j for j in range(m) if j != i] for i in range(m)]      # assign[i][k] = fiber using pencil k
         else:
             assign = []
             for i in range(m):
@@ -159,7 +159,7 @@ class Construction:
                     rng.shuffle(arms)
                     sc = rng.choice(nz)
                     centre = F.vec_scale(sc, centre)
-                    # replace each arm by a random other form on its line, independent of the centre
+                    # replace each arm by a random other form on its line, independent of the center
                     arms = [F.vec_add(F.vec_scale(rng.choice(nz), arm), F.vec_scale(rng.randrange(q), centre)) for arm in arms]
                 ends.append((ev(centre), [ev(arm) for arm in arms]))
             # offsets (Remark in Section 4 of the paper): t_{j,a}(v) = t_{i,a}(u) + tau_a; drawn only when requested,
@@ -187,9 +187,9 @@ class Construction:
             for a, tm, tt, tau in zip(labels, t_me, t_th, taus):
                 if fibre == i:     # s_j(v) - s_i(u) = a
                     want = F.add[s_me[u], a]
-                else:              # u in fibre j: s_j(u) - s_i(v) = a  ->  s_i(v) = s_j(u) - a
+                else:              # u in fiber j: s_j(u) - s_i(v) = a  ->  s_i(v) = s_j(u) - a
                     want = F.sub(s_me[u], a)
-                # t_{j,a}(v) = t_{i,a}(u) + tau  (fibre == i: v in j);  t_{i,a}(v) = t_{j,a}(u) - tau  (fibre == j: v in i)
+                # t_{j,a}(v) = t_{i,a}(u) + tau  (fiber == i: v in j);  t_{i,a}(v) = t_{j,a}(u) - tau  (fiber == j: v in i)
                 tw = F.add[tm[u], tau] if fibre == i else F.sub(tm[u], tau)
                 hit |= (s_th == want) & (tt == tw)
             out.append(other * n + np.nonzero(hit)[0])

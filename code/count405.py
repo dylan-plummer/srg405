@@ -7,11 +7,11 @@ python count405.py STAGE [STAGE ...]     stages: srg pairs local net aut members
   pairs    q=3 (and q=2): for each ordered pair of pencils (P at the lower end, P' at the upper end), the distinct
            bipartite graphs given by ALL choices of Construction 3.1 for one pair (B) and with offsets (Bbar);
            sizes, B in Bbar, and no bipartite graph occurs for two different pencil pairs.  Saves pairs_q{q}.npz
-  local    q=3, every bipartite graph of Bbar, both sides: the common neighbours of an internal edge in the other fibre
-           span no internal edge and number <= q(q-2); a vertex has <= q-1 neighbours on each internal line (Lemma 5.2, steps (i) and (ii))
-  net      cliques of the fibre graph that do not lie in a line have <= q vertices (Lemma 5.1): q=3 (both partitions),
+  local    q=3, every bipartite graph of Bbar, both sides: the common neighbors of an internal edge in the other fiber
+           span no internal edge and number <= q(q-2); a vertex has <= q-1 neighbors on each internal line (Lemma 5.2, steps (i) and (ii))
+  net      cliques of the fiber graph that do not lie in a line have <= q vertices (Lemma 5.1): q=3 (both partitions),
            q=5 (quadric), exhaustive through vertex 0 (the graph is a Cayley graph)
-  aut      |Aut| of the fibre graph for q=3 (bliss)
+  aut      |Aut| of the fiber graph for q=3 (bliss)
   members  q=3 members with offsets: largest clique through every cross edge, number of 9-cliques
   bound    the lower bounds of Theorem 5.6 in exact arithmetic
 """
@@ -60,7 +60,7 @@ def pair_tables(q):
     nz = range(1, q)
     def ends(P):
         centre, arms = pencils[P]; out = []
-        for sig in nz:                                            # s_z = sig * centre
+        for sig in nz:                                            # s_z = sig * center
             s = ev(centre) * sig % q
             # for each label (in a fixed order of L) a line of the pencil (bijection) and a form t on it outside <s>
             for lines in itertools.permutations(arms):
@@ -114,10 +114,10 @@ def stage_local():
         for st in range(0, len(packed), 256):
             Bs = np.unpackbits(packed[st:st + 256], axis=1)[:, :n * n].reshape(-1, n, n).astype(np.float32)
             for M in (Bs, Bs.transpose(0, 2, 1)):            # u in x (rows) and u in y (columns)
-                C = M[:, E[:, 0], :] * M[:, E[:, 1], :]       # common neighbours of internal edges, in the other fibre
+                C = M[:, E[:, 0], :] * M[:, E[:, 1], :]       # common neighbors of internal edges, in the other fiber
                 worst[0] = max(worst[0], int(C.sum(2).max()))
                 worst[1] = max(worst[1], int(((C @ Nf) * C).sum(2).max()))   # internal edges among them (x2)
-                worst[2] = max(worst[2], int((Lf @ M).max()))                 # neighbours of a vertex on an internal line
+                worst[2] = max(worst[2], int((Lf @ M).max()))                 # neighbors of a vertex on an internal line
             total += len(Bs)
     log(f'local q=3: {total} bipartite graphs with offsets, both sides: common neighbours of an internal edge in the other '
         f'fibre <= {worst[0]} (bound q(q-2) = 3), internal edges among them {worst[1] // 2}; neighbours of a vertex on an '
@@ -147,7 +147,7 @@ def stage_aut():
         a = G.count_automorphisms(sh='fl')
         # the linear maps permuting the three subspaces l^perp: g is fixed by bases of K_i, K_j (the images of K_0, K_1,
         # with V = K_0 + K_1), and must map K_2 onto the remaining K_k.  Affine maps of this kind are automorphisms, so if
-        # 81 * (their number) equals |Aut|, then Aut(fibre graph) is this affine group.
+        # 81 * (their number) equals |Aut|, then Aut(fiber graph) is this affine group.
         U = vectors(3)
         Ks = [U[np.all(np.stack([(U @ np.array(f)) % 3 == 0 for f in l]), axis=0)] for l in singles]
         def bases(K): return [(K[i], K[j]) for i in range(9) for j in range(9) if np.linalg.matrix_rank(np.array([K[i], K[j]]) % 3) == 2
