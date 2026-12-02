@@ -1,0 +1,11 @@
+{
+  "title": "Strongly regular graphs with parameters (405,96,18,24) from lines and pencils of PG(3,q)",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Paper, code and graphs: for every prime power q a strongly regular graph with parameters ((q+2)q^4, (q^2-1)(q^2+q), q(q^2-3), q(q^2-1)) from lines and pencils of PG(3,q); q = 3 gives srg(405,96,18,24).",
+  "creators": [
+    {"name": "Plummer, Dylan", "affiliation": "Case Western Reserve University School of Medicine, Cleveland, Ohio, USA", "orcid": "0000-0002-8901-5369"}
+  ],
+  "keywords": ["strongly regular graph", "projective space", "pseudo-geometric graph", "finite geometry"],
+  "license": "cc-by-4.0"
+}
